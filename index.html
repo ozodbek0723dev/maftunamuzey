@@ -323,7 +323,7 @@
   <canvas id="scene"></canvas>
 
   <script>
-    const STORAGE_KEY = "maftuna_museum_20_v5";
+    const STORAGE_KEY = "maftuna_museum_20_v6";
 
     const ROOMS = [
       { id: 0, name: "1-Xona: Boshlanish", minX: -12, maxX: 0, minZ: -12, maxZ: 0, floorA: "#2b1745", floorB: "#1e1033" },
@@ -368,28 +368,24 @@
     }
 
     const SLOT_LAYOUTS = [
-      // 1-xona (x: -12..0, z: -12..0)
       { room: 0, x: -9.5, z: -11.45, rotY: 0, accent: "#7a1c4b" },
       { room: 0, x: -6.0, z: -11.45, rotY: 0, accent: "#6b1d57" },
       { room: 0, x: -2.5, z: -11.45, rotY: 0, accent: "#5a1d63" },
       { room: 0, x: -11.45, z: -8.0, rotY: Math.PI / 2, accent: "#821d43" },
       { room: 0, x: -11.45, z: -3.5, rotY: Math.PI / 2, accent: "#681d5e" },
 
-      // 2-xona (x: 0..12, z: -12..0)
       { room: 1, x: 2.5, z: -11.45, rotY: 0, accent: "#801b3c" },
       { room: 1, x: 6.0, z: -11.45, rotY: 0, accent: "#6e1b52" },
       { room: 1, x: 9.5, z: -11.45, rotY: 0, accent: "#581d66" },
       { room: 1, x: 11.45, z: -8.0, rotY: -Math.PI / 2, accent: "#7d1c48" },
       { room: 1, x: 11.45, z: -3.5, rotY: -Math.PI / 2, accent: "#621d5e" },
 
-      // 3-xona (x: -12..0, z: 0..12)
       { room: 2, x: -11.45, z: 3.5, rotY: Math.PI / 2, accent: "#4c1f69" },
       { room: 2, x: -11.45, z: 8.0, rotY: Math.PI / 2, accent: "#3b236b" },
       { room: 2, x: -9.5, z: 11.45, rotY: Math.PI, accent: "#5b1e63" },
       { room: 2, x: -6.0, z: 11.45, rotY: Math.PI, accent: "#6d1b54" },
       { room: 2, x: -2.5, z: 11.45, rotY: Math.PI, accent: "#7c1c47" },
 
-      // 4-xona (x: 0..12, z: 0..12)
       { room: 3, x: 2.5, z: 11.45, rotY: Math.PI, accent: "#85183e" },
       { room: 3, x: 6.0, z: 11.45, rotY: Math.PI, accent: "#73194c" },
       { room: 3, x: 9.5, z: 11.45, rotY: Math.PI, accent: "#5e1c5e" },
@@ -491,6 +487,7 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
+    // Odamcha va kamera birga yuradi
     const player = {
       x: -6,
       z: -7.5,
@@ -498,7 +495,14 @@
       walkPhase: 0,
       moving: false
     };
-    let pitch = 0.04;
+    let pitch = 0.03;
+
+    // Kamera ham xuddi odamcha kabi silliq siljiydigan holati
+    const camState = {
+      x: player.x - Math.sin(player.yaw) * 1.65,
+      y: 1.72,
+      z: player.z - Math.cos(player.yaw) * 1.65
+    };
 
     const ctrlState = {
       up: false,
@@ -556,7 +560,7 @@
       lx = e.clientX;
       ly = e.clientY;
       player.yaw += dx * 0.0065;
-      pitch = Math.max(-0.35, Math.min(0.35, pitch - dy * 0.0035));
+      pitch = Math.max(-0.32, Math.min(0.32, pitch - dy * 0.0035));
     });
     window.addEventListener("pointerup", () => { dragging = false; });
 
@@ -569,7 +573,6 @@
       return ROOMS[0];
     }
 
-    // Qalin devor bloklari (eshik oralari [-2.2, 2.2] ochiq)
     const WALL_BLOCKS = [
       { x1: -12.6, z1: -12.6, x2: 12.6, z2: -11.8, h: 3.5 },
       { x1: -12.6, z1: 11.8, x2: 12.6, z2: 12.6, h: 3.5 },
@@ -600,6 +603,24 @@
         if (Math.hypot(nx - cx, nz - cz) < 0.92) return false;
       }
       return true;
+    }
+
+    function updateCameraFollow(dt) {
+      // Kamera odamchaning orqasida 1.55 masofada turib, yurgan sari u bilan birga silliq harakatlanadi
+      const distBack = 1.55;
+      let targetX = player.x - Math.sin(player.yaw) * distBack;
+      let targetZ = player.z - Math.cos(player.yaw) * distBack;
+
+      // Agar orqa nuqta devorga kirib qolsa, odamchaga yaqinlashib devordan o'tib ketmaydi
+      if (hitsWallBlock(targetX, targetZ, 0.22)) {
+        targetX = player.x - Math.sin(player.yaw) * 0.55;
+        targetZ = player.z - Math.cos(player.yaw) * 0.55;
+      }
+
+      const blend = Math.min(1, dt * 14);
+      camState.x += (targetX - camState.x) * blend;
+      camState.z += (targetZ - camState.z) * blend;
+      camState.y = 1.72 + (player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.025 : 0);
     }
 
     function update(dt) {
@@ -642,28 +663,18 @@
         player.moving = false;
       }
 
+      updateCameraFollow(dt);
+
       const rm = getCurrentRoom();
       document.getElementById("roomBanner").textContent = rm.name;
     }
 
-    function getCamera() {
-      const distBack = 2.05;
-      let cx = player.x - Math.sin(player.yaw) * distBack;
-      let cz = player.z - Math.cos(player.yaw) * distBack;
-      if (hitsWallBlock(cx, cz, 0.25)) {
-        cx = player.x - Math.sin(player.yaw) * 0.8;
-        cz = player.z - Math.cos(player.yaw) * 0.8;
-      }
-      return { x: cx, y: 1.78, z: cz };
-    }
-
     function project(x, y, z) {
-      const cam = getCamera();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const dx = x - cam.x;
-      const dy = y - cam.y;
-      const dz = z - cam.z;
+      const dx = x - camState.x;
+      const dy = y - camState.y;
+      const dz = z - camState.z;
 
       const cy = Math.cos(-player.yaw);
       const sy = Math.sin(-player.yaw);
@@ -675,7 +686,7 @@
       const ry = dy * cp - rz * sp;
       const fz = dy * sp + rz * cp;
 
-      if (fz <= 0.14) return null;
+      if (fz <= 0.12) return null;
       const fov = Math.min(vw, vh) * 0.72;
       return {
         x: vw / 2 + (rx / fz) * fov,
@@ -697,8 +708,7 @@
     }
 
     function isVisibleFromCamera(wx, wz) {
-      const cam = getCamera();
-      return !segmentIntersectsWall(cam.x, cam.z, wx, wz);
+      return !segmentIntersectsWall(camState.x, camState.z, wx, wz);
     }
 
     function drawPoly(pts, fill, stroke = null, lw = 1) {
@@ -718,13 +728,12 @@
     }
 
     function drawFloor() {
-      const cam = getCamera();
       const step = 2.0;
       for (let gx = -12; gx < 12; gx += step) {
         for (let gz = -12; gz < 12; gz += step) {
           const midX = gx + step * 0.5;
           const midZ = gz + step * 0.5;
-          if (segmentIntersectsWall(cam.x, cam.z, midX, midZ)) continue;
+          if (segmentIntersectsWall(camState.x, camState.z, midX, midZ)) continue;
 
           const rIdx = (gx >= 0 ? 1 : 0) + (gz >= 0 ? 2 : 0);
           const even = (Math.round((gx + 12) / step) + Math.round((gz + 12) / step)) % 2 === 0;
@@ -743,11 +752,9 @@
       }
     }
 
-    // Barcha 3D ob'ektlarni yagona ro'yxatga yig'ib, kameradan uzoqdan yaqinga chizish
-    function buildRenderList(cam, activeNearPhoto) {
+    function buildRenderList(activeNearPhoto) {
       const items = [];
 
-      // 1. Qalin devor bloklari yuzalari va bezaklari
       for (const b of WALL_BLOCKS) {
         const { x1, z1, x2, z2, h } = b;
         const faces = [
@@ -767,10 +774,9 @@
           const mz = avg.z / avg.n;
 
           items.push({
-            dist: Math.hypot(mx - cam.x, my - cam.y, mz - cam.z),
+            dist: Math.hypot(mx - camState.x, my - camState.y, mz - camState.z),
             draw: () => {
               drawPoly(f.pts, f.fill, f.stroke, 1.2);
-              // Pastki plintus va yuqori bezak hoshiyasi
               drawPoly(
                 [[f.pts[0][0], 0, f.pts[0][2]], [f.pts[1][0], 0, f.pts[1][2]], [f.pts[1][0], 0.24, f.pts[1][2]], [f.pts[0][0], 0.24, f.pts[0][2]]],
                 "#592252"
@@ -784,11 +790,10 @@
         }
       }
 
-      // 2. Xona markazidagi bezak ustunchalari va yuraklar
       for (const [cx, cz] of PILLAR_CENTERS) {
         if (!isVisibleFromCamera(cx, cz)) continue;
         items.push({
-          dist: Math.hypot(cx - cam.x, 0.8 - cam.y, cz - cam.z),
+          dist: Math.hypot(cx - camState.x, 0.8 - camState.y, cz - camState.z),
           draw: () => {
             drawPoly([[cx - 0.45, 0, cz - 0.45], [cx + 0.45, 0, cz - 0.45], [cx + 0.45, 0.45, cz - 0.45], [cx - 0.45, 0.45, cz - 0.45]], "#462069", "rgba(255,179,198,0.22)", 1);
             drawPoly([[cx - 0.45, 0, cz + 0.45], [cx + 0.45, 0, cz + 0.45], [cx + 0.45, 0.45, cz + 0.45], [cx - 0.45, 0.45, cz + 0.45]], "#3b1b59", "rgba(255,179,198,0.22)", 1);
@@ -810,13 +815,12 @@
         });
       }
 
-      // 3. 20 ta rasm ramkalari (faqat ko'rinadiganlari)
       for (const photo of photos) {
         if (!isVisibleFromCamera(photo.x, photo.z)) continue;
         const isNear = Boolean(activeNearPhoto && activeNearPhoto.id === photo.id);
 
         items.push({
-          dist: Math.hypot(photo.x - cam.x, 1.62 - cam.y, photo.z - cam.z),
+          dist: Math.hypot(photo.x - camState.x, 1.62 - camState.y, photo.z - camState.z),
           draw: () => {
             const w = 1.05;
             const h = 0.72;
@@ -876,16 +880,16 @@
         });
       }
 
-      // 4. Odamcha personaji
+      // Odamcha personaji — kamera bilan birga yuradi
       items.push({
-        dist: Math.hypot(player.x - cam.x, 0.72 - cam.y, player.z - cam.z),
+        dist: Math.hypot(player.x - camState.x, 0.72 - camState.y, player.z - camState.z),
         draw: () => {
           const bob = player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.05 : 0;
           const step = player.moving ? Math.sin(player.walkPhase) : 0;
           const p = project(player.x, 0.72 + bob, player.z);
           if (!p) return;
 
-          const s = Math.max(18, Math.min(48, p.scale * 0.24));
+          const s = Math.max(20, Math.min(48, p.scale * 0.24));
           ctx.save();
           ctx.translate(p.x, p.y);
 
@@ -932,7 +936,6 @@
         }
       });
 
-      // Kameradan eng uzoq ob'ektdan eng yaqiniga qarab saralash
       items.sort((a, b) => b.dist - a.dist);
       return items;
     }
@@ -965,7 +968,6 @@
 
       drawFloor();
 
-      const cam = getCamera();
       activeNearPhoto = getNearestPhoto();
       if (activeNearPhoto) {
         inspectBtn.textContent = `🔍 "${activeNearPhoto.title}" ni ko‘rish`;
@@ -974,7 +976,7 @@
         inspectBtn.classList.remove("show");
       }
 
-      const renderItems = buildRenderList(cam, activeNearPhoto);
+      const renderItems = buildRenderList(activeNearPhoto);
       for (const item of renderItems) {
         item.draw();
       }
