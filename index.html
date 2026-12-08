@@ -323,13 +323,13 @@
   <canvas id="scene"></canvas>
 
   <script>
-    const STORAGE_KEY = "maftuna_museum_20_v4";
+    const STORAGE_KEY = "maftuna_museum_20_v5";
 
     const ROOMS = [
-      { id: 0, name: "1-Xona: Boshlanish", minX: -12, maxX: 0, minZ: -12, maxZ: 0, floorA: "#241438", floorB: "#1a0e29" },
-      { id: 1, name: "2-Xona: Kulgu va Sayr", minX: 0, maxX: 12, minZ: -12, maxZ: 0, floorA: "#2b153c", floorB: "#1d0f2b" },
-      { id: 2, name: "3-Xona: Orzular", minX: -12, maxX: 0, minZ: 0, maxZ: 12, floorA: "#1e1633", floorB: "#140f24" },
-      { id: 3, name: "4-Xona: Maftuna ❤️", minX: 0, maxX: 12, minZ: 0, maxZ: 12, floorA: "#301330", floorB: "#210d22" }
+      { id: 0, name: "1-Xona: Boshlanish", minX: -12, maxX: 0, minZ: -12, maxZ: 0, floorA: "#2b1745", floorB: "#1e1033" },
+      { id: 1, name: "2-Xona: Kulgu va Sayr", minX: 0, maxX: 12, minZ: -12, maxZ: 0, floorA: "#341748", floorB: "#231033" },
+      { id: 2, name: "3-Xona: Orzular", minX: -12, maxX: 0, minZ: 0, maxZ: 12, floorA: "#23193d", floorB: "#17112b" },
+      { id: 3, name: "4-Xona: Maftuna ❤️", minX: 0, maxX: 12, minZ: 0, maxZ: 12, floorA: "#3a153a", floorB: "#260e27" }
     ];
 
     function createCardImage(index, roomName, accent) {
@@ -367,35 +367,34 @@
       return c.toDataURL("image/jpeg", 0.78);
     }
 
-    // Har bir xonada 5 tadan = 20 ta rasm (qalin devorlar ichki yuzasiga yaqin joylashtirilgan)
     const SLOT_LAYOUTS = [
       // 1-xona (x: -12..0, z: -12..0)
-      { room: 0, x: -9.5, z: -11.55, rotY: 0, accent: "#7a1c4b" },
-      { room: 0, x: -6.0, z: -11.55, rotY: 0, accent: "#6b1d57" },
-      { room: 0, x: -2.5, z: -11.55, rotY: 0, accent: "#5a1d63" },
-      { room: 0, x: -11.55, z: -8.0, rotY: Math.PI / 2, accent: "#821d43" },
-      { room: 0, x: -11.55, z: -3.5, rotY: Math.PI / 2, accent: "#681d5e" },
+      { room: 0, x: -9.5, z: -11.45, rotY: 0, accent: "#7a1c4b" },
+      { room: 0, x: -6.0, z: -11.45, rotY: 0, accent: "#6b1d57" },
+      { room: 0, x: -2.5, z: -11.45, rotY: 0, accent: "#5a1d63" },
+      { room: 0, x: -11.45, z: -8.0, rotY: Math.PI / 2, accent: "#821d43" },
+      { room: 0, x: -11.45, z: -3.5, rotY: Math.PI / 2, accent: "#681d5e" },
 
       // 2-xona (x: 0..12, z: -12..0)
-      { room: 1, x: 2.5, z: -11.55, rotY: 0, accent: "#801b3c" },
-      { room: 1, x: 6.0, z: -11.55, rotY: 0, accent: "#6e1b52" },
-      { room: 1, x: 9.5, z: -11.55, rotY: 0, accent: "#581d66" },
-      { room: 1, x: 11.55, z: -8.0, rotY: -Math.PI / 2, accent: "#7d1c48" },
-      { room: 1, x: 11.55, z: -3.5, rotY: -Math.PI / 2, accent: "#621d5e" },
+      { room: 1, x: 2.5, z: -11.45, rotY: 0, accent: "#801b3c" },
+      { room: 1, x: 6.0, z: -11.45, rotY: 0, accent: "#6e1b52" },
+      { room: 1, x: 9.5, z: -11.45, rotY: 0, accent: "#581d66" },
+      { room: 1, x: 11.45, z: -8.0, rotY: -Math.PI / 2, accent: "#7d1c48" },
+      { room: 1, x: 11.45, z: -3.5, rotY: -Math.PI / 2, accent: "#621d5e" },
 
       // 3-xona (x: -12..0, z: 0..12)
-      { room: 2, x: -11.55, z: 3.5, rotY: Math.PI / 2, accent: "#4c1f69" },
-      { room: 2, x: -11.55, z: 8.0, rotY: Math.PI / 2, accent: "#3b236b" },
-      { room: 2, x: -9.5, z: 11.55, rotY: Math.PI, accent: "#5b1e63" },
-      { room: 2, x: -6.0, z: 11.55, rotY: Math.PI, accent: "#6d1b54" },
-      { room: 2, x: -2.5, z: 11.55, rotY: Math.PI, accent: "#7c1c47" },
+      { room: 2, x: -11.45, z: 3.5, rotY: Math.PI / 2, accent: "#4c1f69" },
+      { room: 2, x: -11.45, z: 8.0, rotY: Math.PI / 2, accent: "#3b236b" },
+      { room: 2, x: -9.5, z: 11.45, rotY: Math.PI, accent: "#5b1e63" },
+      { room: 2, x: -6.0, z: 11.45, rotY: Math.PI, accent: "#6d1b54" },
+      { room: 2, x: -2.5, z: 11.45, rotY: Math.PI, accent: "#7c1c47" },
 
       // 4-xona (x: 0..12, z: 0..12)
-      { room: 3, x: 2.5, z: 11.55, rotY: Math.PI, accent: "#85183e" },
-      { room: 3, x: 6.0, z: 11.55, rotY: Math.PI, accent: "#73194c" },
-      { room: 3, x: 9.5, z: 11.55, rotY: Math.PI, accent: "#5e1c5e" },
-      { room: 3, x: 11.55, z: 3.5, rotY: -Math.PI / 2, accent: "#821a42" },
-      { room: 3, x: 11.55, z: 8.0, rotY: -Math.PI / 2, accent: "#6b1b56" }
+      { room: 3, x: 2.5, z: 11.45, rotY: Math.PI, accent: "#85183e" },
+      { room: 3, x: 6.0, z: 11.45, rotY: Math.PI, accent: "#73194c" },
+      { room: 3, x: 9.5, z: 11.45, rotY: Math.PI, accent: "#5e1c5e" },
+      { room: 3, x: 11.45, z: 3.5, rotY: -Math.PI / 2, accent: "#821a42" },
+      { room: 3, x: 11.45, z: 8.0, rotY: -Math.PI / 2, accent: "#6b1b56" }
     ];
 
     const defaultPhotos = SLOT_LAYOUTS.map((cfg, i) => {
@@ -570,34 +569,25 @@
       return ROOMS[0];
     }
 
-    // Qalin 3D devor bloklari: { x1, z1, x2, z2, h }
-    // Eshik oralari: X=0 devorida z in [-2.2, 2.2] ochiq; Z=0 devorida x in [-2.2, 2.2] ochiq
+    // Qalin devor bloklari (eshik oralari [-2.2, 2.2] ochiq)
     const WALL_BLOCKS = [
-      // Tashqi qalin devorlar
-      { x1: -12.6, z1: -12.6, x2: 12.6, z2: -11.9, h: 3.4 },
-      { x1: -12.6, z1: 11.9, x2: 12.6, z2: 12.6, h: 3.4 },
-      { x1: -12.6, z1: -11.9, x2: -11.9, z2: 11.9, h: 3.4 },
-      { x1: 11.9, z1: -11.9, x2: 12.6, z2: 11.9, h: 3.4 },
+      { x1: -12.6, z1: -12.6, x2: 12.6, z2: -11.8, h: 3.5 },
+      { x1: -12.6, z1: 11.8, x2: 12.6, z2: 12.6, h: 3.5 },
+      { x1: -12.6, z1: -11.8, x2: -11.8, z2: 11.8, h: 3.5 },
+      { x1: 11.8, z1: -11.8, x2: 12.6, z2: 11.8, h: 3.5 },
 
-      // Ichki bo'luvchi qalin devorlar (X = 0)
-      { x1: -0.35, z1: -11.9, x2: 0.35, z2: -2.2, h: 3.4 },
-      { x1: -0.35, z1: 2.2, x2: 0.35, z2: 11.9, h: 3.4 },
+      { x1: -0.45, z1: -11.8, x2: 0.45, z2: -2.2, h: 3.5 },
+      { x1: -0.45, z1: 2.2, x2: 0.45, z2: 11.8, h: 3.5 },
 
-      // Ichki bo'luvchi qalin devorlar (Z = 0)
-      { x1: -11.9, z1: -0.35, x2: -2.2, z2: 0.35, h: 3.4 },
-      { x1: 2.2, z1: -0.35, x2: 11.9, z2: 0.35, h: 3.4 }
+      { x1: -11.8, z1: -0.45, x2: -2.2, z2: 0.45, h: 3.5 },
+      { x1: 2.2, z1: -0.45, x2: 11.8, z2: 0.45, h: 3.5 }
     ];
 
     const PILLAR_CENTERS = [[-6, -6], [6, -6], [-6, 6], [6, 6]];
 
     function hitsWallBlock(nx, nz, pad) {
       for (const b of WALL_BLOCKS) {
-        if (
-          nx + pad > b.x1 &&
-          nx - pad < b.x2 &&
-          nz + pad > b.z1 &&
-          nz - pad < b.z2
-        ) {
+        if (nx + pad > b.x1 && nx - pad < b.x2 && nz + pad > b.z1 && nz - pad < b.z2) {
           return true;
         }
       }
@@ -656,14 +646,13 @@
       document.getElementById("roomBanner").textContent = rm.name;
     }
 
-    // Kamera odamchaga yaqin, devordan o'tib ketmaydigan holatda
     function getCamera() {
       const distBack = 2.05;
       let cx = player.x - Math.sin(player.yaw) * distBack;
       let cz = player.z - Math.cos(player.yaw) * distBack;
       if (hitsWallBlock(cx, cz, 0.25)) {
-        cx = player.x - Math.sin(player.yaw) * 0.85;
-        cz = player.z - Math.cos(player.yaw) * 0.85;
+        cx = player.x - Math.sin(player.yaw) * 0.8;
+        cz = player.z - Math.cos(player.yaw) * 0.8;
       }
       return { x: cx, y: 1.78, z: cz };
     }
@@ -696,10 +685,8 @@
       };
     }
 
-    // Kesma (x1,z1)-(x2,z2) qalin devor blokini kesib o'tayotganini tekshiradi
-    // Shu orqali devor orqasida qolgan xona/rasm/personaj shaffof ko'rinib qolmaydi
     function segmentIntersectsWall(ax, az, bx, bz) {
-      const steps = 12;
+      const steps = 14;
       for (let i = 1; i < steps; i++) {
         const t = i / steps;
         const px = ax + (bx - ax) * t;
@@ -737,7 +724,6 @@
         for (let gz = -12; gz < 12; gz += step) {
           const midX = gx + step * 0.5;
           const midZ = gz + step * 0.5;
-          // Boshqa xonadagi pol qismlari devor orqasidan ko'rinmasin
           if (segmentIntersectsWall(cam.x, cam.z, midX, midZ)) continue;
 
           const rIdx = (gx >= 0 ? 1 : 0) + (gz >= 0 ? 2 : 0);
@@ -750,219 +736,205 @@
               [gx, 0, gz + step]
             ],
             even ? ROOMS[rIdx].floorA : ROOMS[rIdx].floorB,
-            "rgba(255, 179, 198, 0.06)",
+            "rgba(255, 179, 198, 0.08)",
             1
           );
         }
       }
     }
 
-    // Qalin 3D devor bloklarini to'g'ri chuqurlik tartibida chizish
-    function drawThickWallBlock(b) {
-      const { x1, z1, x2, z2, h } = b;
-      const faces = [
-        // 4 yon yuzasi
-        {
-          pts: [[x1, 0, z1], [x2, 0, z1], [x2, h, z1], [x1, h, z1]],
-          fill: "#2a1742",
-          trim: "#ff8fa3"
-        },
-        {
-          pts: [[x2, 0, z2], [x1, 0, z2], [x1, h, z2], [x2, h, z2]],
-          fill: "#241338",
-          trim: "#ff8fa3"
-        },
-        {
-          pts: [[x1, 0, z2], [x1, 0, z1], [x1, h, z1], [x1, h, z2]],
-          fill: "#27153d",
-          trim: "#ffb3c6"
-        },
-        {
-          pts: [[x2, 0, z1], [x2, 0, z2], [x2, h, z2], [x2, h, z1]],
-          fill: "#211234",
-          trim: "#ffb3c6"
-        },
-        // Ustki qopqoq
-        {
-          pts: [[x1, h, z1], [x2, h, z1], [x2, h, z2], [x1, h, z2]],
-          fill: "#3b205c",
-          trim: "#ffd6e0"
+    // Barcha 3D ob'ektlarni yagona ro'yxatga yig'ib, kameradan uzoqdan yaqinga chizish
+    function buildRenderList(cam, activeNearPhoto) {
+      const items = [];
+
+      // 1. Qalin devor bloklari yuzalari va bezaklari
+      for (const b of WALL_BLOCKS) {
+        const { x1, z1, x2, z2, h } = b;
+        const faces = [
+          { pts: [[x1, 0, z1], [x2, 0, z1], [x2, h, z1], [x1, h, z1]], fill: "#341b54", stroke: "rgba(255,179,198,0.28)" },
+          { pts: [[x2, 0, z2], [x1, 0, z2], [x1, h, z2], [x2, h, z2]], fill: "#2c1647", stroke: "rgba(255,179,198,0.28)" },
+          { pts: [[x1, 0, z2], [x1, 0, z1], [x1, h, z1], [x1, h, z2]], fill: "#31194f", stroke: "rgba(255,179,198,0.28)" },
+          { pts: [[x2, 0, z1], [x2, 0, z2], [x2, h, z2], [x2, h, z1]], fill: "#291442", stroke: "rgba(255,179,198,0.28)" },
+          { pts: [[x1, h, z1], [x2, h, z1], [x2, h, z2], [x1, h, z2]], fill: "#4a2475", stroke: "rgba(255,214,224,0.35)" }
+        ];
+
+        for (const f of faces) {
+          const avg = f.pts.reduce((acc, [px, py, pz]) => {
+            acc.x += px; acc.y += py; acc.z += pz; acc.n += 1; return acc;
+          }, { x: 0, y: 0, z: 0, n: 0 });
+          const mx = avg.x / avg.n;
+          const my = avg.y / avg.n;
+          const mz = avg.z / avg.n;
+
+          items.push({
+            dist: Math.hypot(mx - cam.x, my - cam.y, mz - cam.z),
+            draw: () => {
+              drawPoly(f.pts, f.fill, f.stroke, 1.2);
+              // Pastki plintus va yuqori bezak hoshiyasi
+              drawPoly(
+                [[f.pts[0][0], 0, f.pts[0][2]], [f.pts[1][0], 0, f.pts[1][2]], [f.pts[1][0], 0.24, f.pts[1][2]], [f.pts[0][0], 0.24, f.pts[0][2]]],
+                "#592252"
+              );
+              drawPoly(
+                [[f.pts[3][0], h - 0.18, f.pts[3][2]], [f.pts[2][0], h - 0.18, f.pts[2][2]], [f.pts[2][0], h, f.pts[2][2]], [f.pts[3][0], h, f.pts[3][2]]],
+                "#ff4d6d"
+              );
+            }
+          });
         }
-      ];
-
-      // Yuzlarni kameradan uzoqdan yaqinga saralash
-      const sortedFaces = faces
-        .map(f => {
-          const avg = f.pts.reduce(
-            (acc, [px, py, pz]) => {
-              const pr = project(px, py, pz);
-              if (pr) {
-                acc.z += pr.z;
-                acc.n += 1;
-              }
-              return acc;
-            },
-            { z: 0, n: 0 }
-          );
-          return { ...f, depth: avg.n > 0 ? avg.z / avg.n : 9999 };
-        })
-        .sort((a, bFace) => bFace.depth - a.depth);
-
-      for (const f of sortedFaces) {
-        drawPoly(f.pts, f.fill, "rgba(255, 179, 198, 0.22)", 1.2);
       }
 
-      // Pastki plintus va yuqori bezak chizig'i
-      drawPoly(
-        [[x1, 0, z1], [x2, 0, z1], [x2, 0.22, z1], [x1, 0.22, z1]],
-        "#481e42"
-      );
-      drawPoly(
-        [[x1, 0, z2], [x2, 0, z2], [x2, 0.22, z2], [x1, 0.22, z2]],
-        "#481e42"
-      );
-      drawPoly(
-        [[x1, h - 0.16, z1], [x2, h - 0.16, z1], [x2, h, z1], [x1, h, z1]],
-        "#ff4d6d"
-      );
-      drawPoly(
-        [[x1, h - 0.16, z2], [x2, h - 0.16, z2], [x2, h, z2], [x1, h, z2]],
-        "#ff4d6d"
-      );
-    }
-
-    function drawRoomPillars() {
+      // 2. Xona markazidagi bezak ustunchalari va yuraklar
       for (const [cx, cz] of PILLAR_CENTERS) {
         if (!isVisibleFromCamera(cx, cz)) continue;
-        // Kichik poydevor
-        drawPoly([[cx - 0.45, 0, cz - 0.45], [cx + 0.45, 0, cz - 0.45], [cx + 0.45, 0.45, cz - 0.45], [cx - 0.45, 0.45, cz - 0.45]], "#3a1c57", "rgba(255,179,198,0.2)", 1);
-        drawPoly([[cx - 0.45, 0, cz + 0.45], [cx + 0.45, 0, cz + 0.45], [cx + 0.45, 0.45, cz + 0.45], [cx - 0.45, 0.45, cz + 0.45]], "#32184c", "rgba(255,179,198,0.2)", 1);
-        drawPoly([[cx - 0.45, 0.45, cz - 0.45], [cx + 0.45, 0.45, cz - 0.45], [cx + 0.45, 0.45, cz + 0.45], [cx - 0.45, 0.45, cz + 0.45]], "#52257a");
+        items.push({
+          dist: Math.hypot(cx - cam.x, 0.8 - cam.y, cz - cam.z),
+          draw: () => {
+            drawPoly([[cx - 0.45, 0, cz - 0.45], [cx + 0.45, 0, cz - 0.45], [cx + 0.45, 0.45, cz - 0.45], [cx - 0.45, 0.45, cz - 0.45]], "#462069", "rgba(255,179,198,0.22)", 1);
+            drawPoly([[cx - 0.45, 0, cz + 0.45], [cx + 0.45, 0, cz + 0.45], [cx + 0.45, 0.45, cz + 0.45], [cx - 0.45, 0.45, cz + 0.45]], "#3b1b59", "rgba(255,179,198,0.22)", 1);
+            drawPoly([[cx - 0.45, 0.45, cz - 0.45], [cx + 0.45, 0.45, cz - 0.45], [cx + 0.45, 0.45, cz + 0.45], [cx - 0.45, 0.45, cz + 0.45]], "#632d94");
 
-        const p = project(cx, 0.95, cz);
-        if (!p) continue;
-        const r = Math.min(80, p.scale * 0.22);
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.6);
-        ctx.bezierCurveTo(-r * 0.9, -r * 1.3, -r * 1.2, 0, 0, r * 0.8);
-        ctx.bezierCurveTo(r * 1.2, 0, r * 0.9, -r * 1.3, 0, -r * 0.6);
-        ctx.fillStyle = "#ff4d6d";
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    function drawPhoto(photo, isNear) {
-      if (!isVisibleFromCamera(photo.x, photo.z)) return;
-
-      const w = 1.05;
-      const h = 0.72;
-      const cy = 1.62;
-      const cos = Math.cos(photo.rotY);
-      const sin = Math.sin(photo.rotY);
-
-      function pt(lx, ly, lz = 0.08) {
-        return [
-          photo.x + lx * cos + lz * sin,
-          cy + ly,
-          photo.z - lx * sin + lz * cos
-        ];
-      }
-
-      drawPoly(
-        [pt(-w - 0.09, -h - 0.09), pt(w + 0.09, -h - 0.09), pt(w + 0.09, h + 0.09), pt(-w - 0.09, h + 0.09)],
-        isNear ? "#ff758f" : "#563073",
-        "#ffd6e0",
-        isNear ? 2.5 : 1.2
-      );
-
-      const tl = project(...pt(-w, h, 0.1));
-      const tr = project(...pt(w, h, 0.1));
-      const br = project(...pt(w, -h, 0.1));
-      const bl = project(...pt(-w, -h, 0.1));
-
-      if (tl && tr && br && bl) {
-        const minX = Math.min(tl.x, tr.x, br.x, bl.x);
-        const maxX = Math.max(tl.x, tr.x, br.x, bl.x);
-        const minY = Math.min(tl.y, tr.y, br.y, bl.y);
-        const maxY = Math.max(tl.y, tr.y, br.y, bl.y);
-        const bw = maxX - minX;
-        const bh = maxY - minY;
-
-        if (bw > 8 && bh > 8 && bw < 1800) {
-          const im = imgCache[photo.id];
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(tl.x, tl.y);
-          ctx.lineTo(tr.x, tr.y);
-          ctx.lineTo(br.x, br.y);
-          ctx.lineTo(bl.x, bl.y);
-          ctx.closePath();
-          ctx.clip();
-
-          if (im && im.complete && im.naturalWidth > 0) {
-            ctx.drawImage(im, minX, minY, bw, bh);
-          } else {
-            ctx.fillStyle = "#2d1942";
-            ctx.fillRect(minX, minY, bw, bh);
+            const p = project(cx, 0.95, cz);
+            if (!p) return;
+            const r = Math.min(80, p.scale * 0.22);
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.beginPath();
+            ctx.moveTo(0, -r * 0.6);
+            ctx.bezierCurveTo(-r * 0.9, -r * 1.3, -r * 1.2, 0, 0, r * 0.8);
+            ctx.bezierCurveTo(r * 1.2, 0, r * 0.9, -r * 1.3, 0, -r * 0.6);
+            ctx.fillStyle = "#ff4d6d";
+            ctx.fill();
+            ctx.restore();
           }
+        });
+      }
+
+      // 3. 20 ta rasm ramkalari (faqat ko'rinadiganlari)
+      for (const photo of photos) {
+        if (!isVisibleFromCamera(photo.x, photo.z)) continue;
+        const isNear = Boolean(activeNearPhoto && activeNearPhoto.id === photo.id);
+
+        items.push({
+          dist: Math.hypot(photo.x - cam.x, 1.62 - cam.y, photo.z - cam.z),
+          draw: () => {
+            const w = 1.05;
+            const h = 0.72;
+            const cy = 1.62;
+            const cos = Math.cos(photo.rotY);
+            const sin = Math.sin(photo.rotY);
+
+            function pt(lx, ly, lz = 0.08) {
+              return [
+                photo.x + lx * cos + lz * sin,
+                cy + ly,
+                photo.z - lx * sin + lz * cos
+              ];
+            }
+
+            drawPoly(
+              [pt(-w - 0.09, -h - 0.09), pt(w + 0.09, -h - 0.09), pt(w + 0.09, h + 0.09), pt(-w - 0.09, h + 0.09)],
+              isNear ? "#ff758f" : "#5e347d",
+              "#ffd6e0",
+              isNear ? 2.5 : 1.2
+            );
+
+            const tl = project(...pt(-w, h, 0.1));
+            const tr = project(...pt(w, h, 0.1));
+            const br = project(...pt(w, -h, 0.1));
+            const bl = project(...pt(-w, -h, 0.1));
+
+            if (tl && tr && br && bl) {
+              const minX = Math.min(tl.x, tr.x, br.x, bl.x);
+              const maxX = Math.max(tl.x, tr.x, br.x, bl.x);
+              const minY = Math.min(tl.y, tr.y, br.y, bl.y);
+              const maxY = Math.max(tl.y, tr.y, br.y, bl.y);
+              const bw = maxX - minX;
+              const bh = maxY - minY;
+
+              if (bw > 8 && bh > 8 && bw < 1800) {
+                const im = imgCache[photo.id];
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(tl.x, tl.y);
+                ctx.lineTo(tr.x, tr.y);
+                ctx.lineTo(br.x, br.y);
+                ctx.lineTo(bl.x, bl.y);
+                ctx.closePath();
+                ctx.clip();
+
+                if (im && im.complete && im.naturalWidth > 0) {
+                  ctx.drawImage(im, minX, minY, bw, bh);
+                } else {
+                  ctx.fillStyle = "#2d1942";
+                  ctx.fillRect(minX, minY, bw, bh);
+                }
+                ctx.restore();
+              }
+            }
+          }
+        });
+      }
+
+      // 4. Odamcha personaji
+      items.push({
+        dist: Math.hypot(player.x - cam.x, 0.72 - cam.y, player.z - cam.z),
+        draw: () => {
+          const bob = player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.05 : 0;
+          const step = player.moving ? Math.sin(player.walkPhase) : 0;
+          const p = project(player.x, 0.72 + bob, player.z);
+          if (!p) return;
+
+          const s = Math.max(18, Math.min(48, p.scale * 0.24));
+          ctx.save();
+          ctx.translate(p.x, p.y);
+
+          ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+          ctx.beginPath();
+          ctx.ellipse(0, s * 0.56, s * 0.42, s * 0.11, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(3, s * 0.14);
+          ctx.strokeStyle = "#72efdd";
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.14, -s * 0.05);
+          ctx.lineTo(-s * 0.16 + step * s * 0.2, s * 0.52 - Math.max(0, -step) * s * 0.12);
+          ctx.moveTo(s * 0.14, -s * 0.05);
+          ctx.lineTo(s * 0.16 - step * s * 0.2, s * 0.52 - Math.max(0, step) * s * 0.12);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ff4d6d";
+          ctx.beginPath();
+          ctx.roundRect(-s * 0.28, -s * 0.78, s * 0.56, s * 0.72, s * 0.12);
+          ctx.fill();
+
+          ctx.strokeStyle = "#ffd6ba";
+          ctx.beginPath();
+          ctx.moveTo(-s * 0.3, -s * 0.68);
+          ctx.lineTo(-s * 0.44, -s * 0.22 - step * s * 0.25);
+          ctx.moveTo(s * 0.3, -s * 0.68);
+          ctx.lineTo(s * 0.44, -s * 0.22 + step * s * 0.25);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, -s * 1.12, s * 0.32, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffd6ba";
+          ctx.fill();
+
+          ctx.fillStyle = "#1b0d29";
+          ctx.beginPath();
+          ctx.arc(-s * 0.11, -s * 1.14, s * 0.045, 0, Math.PI * 2);
+          ctx.arc(s * 0.11, -s * 1.14, s * 0.045, 0, Math.PI * 2);
+          ctx.fill();
+
           ctx.restore();
         }
-      }
-    }
+      });
 
-    function drawCharacter() {
-      const bob = player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.05 : 0;
-      const step = player.moving ? Math.sin(player.walkPhase) : 0;
-      const p = project(player.x, 0.72 + bob, player.z);
-      if (!p) return;
-
-      const s = Math.max(18, Math.min(48, p.scale * 0.24));
-      ctx.save();
-      ctx.translate(p.x, p.y);
-
-      ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
-      ctx.beginPath();
-      ctx.ellipse(0, s * 0.56, s * 0.42, s * 0.11, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.lineCap = "round";
-      ctx.lineWidth = Math.max(3, s * 0.14);
-      ctx.strokeStyle = "#72efdd";
-      ctx.beginPath();
-      ctx.moveTo(-s * 0.14, -s * 0.05);
-      ctx.lineTo(-s * 0.16 + step * s * 0.2, s * 0.52 - Math.max(0, -step) * s * 0.12);
-      ctx.moveTo(s * 0.14, -s * 0.05);
-      ctx.lineTo(s * 0.16 - step * s * 0.2, s * 0.52 - Math.max(0, step) * s * 0.12);
-      ctx.stroke();
-
-      ctx.fillStyle = "#ff4d6d";
-      ctx.beginPath();
-      ctx.roundRect(-s * 0.28, -s * 0.78, s * 0.56, s * 0.72, s * 0.12);
-      ctx.fill();
-
-      ctx.strokeStyle = "#ffd6ba";
-      ctx.beginPath();
-      ctx.moveTo(-s * 0.3, -s * 0.68);
-      ctx.lineTo(-s * 0.44, -s * 0.22 - step * s * 0.25);
-      ctx.moveTo(s * 0.3, -s * 0.68);
-      ctx.lineTo(s * 0.44, -s * 0.22 + step * s * 0.25);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(0, -s * 1.12, s * 0.32, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffd6ba";
-      ctx.fill();
-
-      ctx.fillStyle = "#1b0d29";
-      ctx.beginPath();
-      ctx.arc(-s * 0.11, -s * 1.14, s * 0.045, 0, Math.PI * 2);
-      ctx.arc(s * 0.11, -s * 1.14, s * 0.045, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
+      // Kameradan eng uzoq ob'ektdan eng yaqiniga qarab saralash
+      items.sort((a, b) => b.dist - a.dist);
+      return items;
     }
 
     function getNearestPhoto() {
@@ -985,25 +957,15 @@
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const grad = ctx.createLinearGradient(0, 0, 0, vh);
-      grad.addColorStop(0, "#10081a");
-      grad.addColorStop(0.55, "#231036");
-      grad.addColorStop(1, "#10081a");
+      grad.addColorStop(0, "#12081f");
+      grad.addColorStop(0.55, "#28113d");
+      grad.addColorStop(1, "#12081f");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, vw, vh);
 
       drawFloor();
 
-      // Qalin devor bloklarini uzoqdan yaqinga chizish
       const cam = getCamera();
-      const sortedWalls = [...WALL_BLOCKS].sort((a, b) => {
-        const ma = Math.hypot((a.x1 + a.x2) * 0.5 - cam.x, (a.z1 + a.z2) * 0.5 - cam.z);
-        const mb = Math.hypot((b.x1 + b.x2) * 0.5 - cam.x, (b.z1 + b.z2) * 0.5 - cam.z);
-        return mb - ma;
-      });
-      sortedWalls.forEach(drawThickWallBlock);
-
-      drawRoomPillars();
-
       activeNearPhoto = getNearestPhoto();
       if (activeNearPhoto) {
         inspectBtn.textContent = `🔍 "${activeNearPhoto.title}" ni ko‘rish`;
@@ -1012,12 +974,10 @@
         inspectBtn.classList.remove("show");
       }
 
-      const ordered = [...photos].sort(
-        (a, b) => Math.hypot(b.x - cam.x, b.z - cam.z) - Math.hypot(a.x - cam.x, a.z - cam.z)
-      );
-      ordered.forEach(p => drawPhoto(p, activeNearPhoto && activeNearPhoto.id === p.id));
-
-      drawCharacter();
+      const renderItems = buildRenderList(cam, activeNearPhoto);
+      for (const item of renderItems) {
+        item.draw();
+      }
     }
 
     let prev = performance.now();
