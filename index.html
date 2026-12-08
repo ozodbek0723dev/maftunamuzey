@@ -29,7 +29,6 @@
       height: 100vh;
     }
 
-    /* Maxfiy kirish (parol) ekrani */
     .lock-screen {
       position: fixed;
       inset: 0;
@@ -322,7 +321,6 @@
   </style>
 </head>
 <body>
-  <!-- Maxfiy parol oynasi -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-card">
       <h1>🔒 Maftuna Muzeyi</h1>
@@ -374,7 +372,7 @@
   <div class="modal-bg" id="editModal">
     <div class="modal">
       <h2>🖼️ 10 ta rasmni sozlash</h2>
-      <p>Har bir xonada 5 tadan rasm bor. Yoki `images/1.jpg` ... `images/10.jpg` fayllarini repo’ga qo‘ysangiz, Maftuna ham barchasini ko‘radi.</p>
+      <p>Har bir xonada 5 tadan rasm bor. Papkadagi rasmlarni `images/1.png` ... `images/10.jpg` ko‘rinishida joylasangiz, devorlardagi ramkalarda darhol ko‘rinadi.</p>
       <div class="room-tabs" id="roomTabs"></div>
       <div id="slotContainer"></div>
       <div class="modal-footer">
@@ -400,7 +398,6 @@
   <canvas id="scene"></canvas>
 
   <script>
-    // Maxfiy kirish kodi (o'zingiz xohlagan parolga o'zgartiring)
     const ACCESS_CODE = "maftuna10";
     const AUTH_KEY = "maftuna_museum_10_auth";
 
@@ -440,9 +437,8 @@
       setUnlockedState(false);
     });
 
-    const STORAGE_KEY = "maftuna_museum_10_v1";
+    const STORAGE_KEY = "maftuna_museum_10_v8";
 
-    // Ixcham 2 ta xona: x in [-9, 9], z in [-6, 6], o'rtada x = 0 devori (eshik z in [-1.8, 1.8])
     const ROOMS = [
       { id: 0, name: "1-Xona: Xotiralar", minX: -9, maxX: 0, minZ: -6, maxZ: 6, floorA: "#2b1745", floorB: "#1e1033" },
       { id: 1, name: "2-Xona: Maftuna ❤️", minX: 0, maxX: 9, minZ: -6, maxZ: 6, floorA: "#36153c", floorB: "#230e29" }
@@ -474,7 +470,7 @@
 
       g.fillStyle = "#ffe5ec";
       g.font = "14px sans-serif";
-      g.fillText("images/" + index + ".jpg qo‘ying yoki '10 Rasm' ni bosing", 240, 200);
+      g.fillText("Rasm topilmadi — fayl nomini tekshiring", 240, 200);
 
       g.fillStyle = "#ff4d6d";
       g.font = "26px sans-serif";
@@ -483,21 +479,19 @@
       return c.toDataURL("image/jpeg", 0.78);
     }
 
-    // Har bir xonada 5 tadan = 10 ta rasm
+    // Har bir rasm uchun fayl nomini shu yerdan boshqaring (images/ ichidagi fayllar bilan bir xil bo'lsin)
     const SLOT_LAYOUTS = [
-      // 1-xona (x: -9..0, z: -6..6)
-      { room: 0, x: -6.5, z: -5.55, rotY: 0, accent: "#7a1c4b" },
-      { room: 0, x: -2.8, z: -5.55, rotY: 0, accent: "#6b1d57" },
-      { room: 0, x: -8.55, z: -2.5, rotY: Math.PI / 2, accent: "#821d43" },
-      { room: 0, x: -8.55, z: 2.5, rotY: Math.PI / 2, accent: "#681d5e" },
-      { room: 0, x: -4.5, z: 5.55, rotY: Math.PI, accent: "#5a1d63" },
+      { room: 0, x: -6.5, z: -5.55, rotY: 0, accent: "#7a1c4b", file: "images/1.png" },
+      { room: 0, x: -2.8, z: -5.55, rotY: 0, accent: "#6b1d57", file: "images/2.png" },
+      { room: 0, x: -8.55, z: -2.5, rotY: Math.PI / 2, accent: "#821d43", file: "images/3.png" },
+      { room: 0, x: -8.55, z: 2.5, rotY: Math.PI / 2, accent: "#681d5e", file: "images/4.png" },
+      { room: 0, x: -4.5, z: 5.55, rotY: Math.PI, accent: "#5a1d63", file: "images/5.png" },
 
-      // 2-xona (x: 0..9, z: -6..6)
-      { room: 1, x: 2.8, z: -5.55, rotY: 0, accent: "#801b3c" },
-      { room: 1, x: 6.5, z: -5.55, rotY: 0, accent: "#6e1b52" },
-      { room: 1, x: 8.55, z: -2.5, rotY: -Math.PI / 2, accent: "#7d1c48" },
-      { room: 1, x: 8.55, z: 2.5, rotY: -Math.PI / 2, accent: "#621d5e" },
-      { room: 1, x: 4.5, z: 5.55, rotY: Math.PI, accent: "#85183e" }
+      { room: 1, x: 2.8, z: -5.55, rotY: 0, accent: "#801b3c", file: "images/6.jpg" },
+      { room: 1, x: 6.5, z: -5.55, rotY: 0, accent: "#6e1b52", file: "images/7.jpg" },
+      { room: 1, x: 8.55, z: -2.5, rotY: -Math.PI / 2, accent: "#7d1c48", file: "images/8.jpg" },
+      { room: 1, x: 8.55, z: 2.5, rotY: -Math.PI / 2, accent: "#621d5e", file: "images/9.jpg" },
+      { room: 1, x: 4.5, z: 5.55, rotY: Math.PI, accent: "#85183e", file: "images/10.jpg" }
     ];
 
     const defaultPhotos = SLOT_LAYOUTS.map((cfg, i) => {
@@ -511,7 +505,7 @@
         rotY: cfg.rotY,
         title: `Xotira #${num}`,
         desc: `${roomTitle} xonasidagi go‘zal lahzalardan biri.`,
-        img: `images/${num}.jpg`,
+        img: cfg.file,
         fallback: createFallbackImage(num, roomTitle, cfg.accent)
       };
     });
@@ -549,7 +543,7 @@
       photos.forEach(p => {
         const im = new Image();
         im.onerror = () => {
-          im.src = p.fallback;
+          if (im.src !== p.fallback) im.src = p.fallback;
         };
         im.src = p.img;
         imgCache[p.id] = im;
@@ -678,13 +672,11 @@
       return player.x < 0 ? ROOMS[0] : ROOMS[1];
     }
 
-    // 2 ta xonali ixcham muzey devorlari (x: -9..9, z: -6..6, o'rtada x=0 devorda z in [-1.8, 1.8] eshik)
     const WALL_BLOCKS = [
       { x1: -9.5, z1: -6.5, x2: 9.5, z2: -5.8, h: 3.3 },
       { x1: -9.5, z1: 5.8, x2: 9.5, z2: 6.5, h: 3.3 },
       { x1: -9.5, z1: -5.8, x2: -8.8, z2: 5.8, h: 3.3 },
       { x1: 8.8, z1: -5.8, x2: 9.5, z2: 5.8, h: 3.3 },
-
       { x1: -0.4, z1: -5.8, x2: 0.4, z2: -1.8, h: 3.3 },
       { x1: -0.4, z1: 1.8, x2: 0.4, z2: 5.8, h: 3.3 }
     ];
@@ -1096,10 +1088,11 @@
 
     function showPhotoDetail(p) {
       document.getElementById("viewTitle").textContent = p.title;
-      document.getElementById("viewImg").src = p.img;
-      document.getElementById("viewImg").onerror = () => {
-        document.getElementById("viewImg").src = p.fallback;
+      const imgEl = document.getElementById("viewImg");
+      imgEl.onerror = () => {
+        if (imgEl.src !== p.fallback) imgEl.src = p.fallback;
       };
+      imgEl.src = p.img;
       document.getElementById("viewDesc").textContent = p.desc;
       viewModal.classList.add("open");
     }
