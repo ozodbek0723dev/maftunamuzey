@@ -112,8 +112,8 @@
       left: 14px;
       z-index: 20;
       display: grid;
-      grid-template-columns: repeat(3, 50px);
-      grid-template-rows: repeat(2, 50px);
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 52px);
       gap: 6px;
     }
 
@@ -128,11 +128,11 @@
     }
 
     .c-btn {
-      width: 50px;
-      height: 50px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
-      background: rgba(26, 15, 40, 0.88);
-      border: 1px solid rgba(255, 179, 198, 0.32);
+      background: rgba(26, 15, 40, 0.9);
+      border: 1px solid rgba(255, 179, 198, 0.35);
       color: #fff;
       font-size: 18px;
       font-weight: 700;
@@ -143,7 +143,7 @@
     }
 
     .c-btn:active, .c-btn.active {
-      background: rgba(255, 77, 109, 0.72);
+      background: rgba(255, 77, 109, 0.78);
       border-color: #ffb3c6;
     }
 
@@ -323,7 +323,7 @@
   <canvas id="scene"></canvas>
 
   <script>
-    const STORAGE_KEY = "maftuna_museum_20_v2";
+    const STORAGE_KEY = "maftuna_museum_20_v3";
 
     const ROOMS = [
       { id: 0, name: "1-Xona: Boshlanish", minX: -12, maxX: 0, minZ: -12, maxZ: 0, color: "#211333" },
@@ -487,15 +487,15 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    // Odamcha holati: yaw = 0 -> +Z (shimol/oldinga) yo'nalishga qaraydi
+    // Odamcha real pozitsiyasi (x, z) va qarash burchagi (yaw)
     const player = {
       x: -6,
-      z: -6,
+      z: -7.5,
       yaw: 0,
       walkPhase: 0,
       moving: false
     };
-    let pitch = 0.03;
+    let pitch = 0.04;
 
     const ctrlState = {
       up: false,
@@ -597,34 +597,54 @@
       if (len > 0) {
         const nf = mf / len;
         const nr = mr / len;
-        // Oldinga yo'nalish: (sin(yaw), cos(yaw)), o'ngga: (cos(yaw), -sin(yaw))
         const fwdX = Math.sin(player.yaw);
         const fwdZ = Math.cos(player.yaw);
         const rightX = Math.cos(player.yaw);
         const rightZ = -Math.sin(player.yaw);
 
-        const moveX = (fwdX * nf + rightX * nr) * 3.8 * dt;
-        const moveZ = (fwdZ * nf + rightZ * nr) * 3.8 * dt;
+        const moveX = (fwdX * nf + rightX * nr) * 4.2 * dt;
+        const moveZ = (fwdZ * nf + rightZ * nr) * 4.2 * dt;
 
-        if (canOccupy(player.x + moveX, player.z)) player.x += moveX;
-        if (canOccupy(player.x, player.z + moveZ)) player.z += moveZ;
+        const nextX = player.x + moveX;
+        const nextZ = player.z + moveZ;
+
+        if (canOccupy(nextX, nextZ)) {
+          player.x = nextX;
+          player.z = nextZ;
+        } else if (canOccupy(nextX, player.z)) {
+          player.x = nextX;
+        } else if (canOccupy(player.x, nextZ)) {
+          player.z = nextZ;
+        }
 
         player.moving = true;
-        player.walkPhase += dt * 12;
+        player.walkPhase += dt * 13;
       } else {
         player.moving = false;
       }
 
       const rm = getCurrentRoom();
-      document.getElementById("roomBanner").textContent = rm.name;
+      document.getElementById("roomBanner").textContent =
+        `${rm.name} (${player.x.toFixed(1)}, ${player.z.toFixed(1)})`;
+    }
+
+    // Kamera odamchaning orqasida biroz balandroqda turadi — shunda odamcha xona bo'ylab haqiqatdan yurayotgani ko'rinadi
+    function getCamera() {
+      const distBack = 2.4;
+      return {
+        x: player.x - Math.sin(player.yaw) * distBack,
+        y: 1.85,
+        z: player.z - Math.cos(player.yaw) * distBack
+      };
     }
 
     function project(x, y, z) {
+      const cam = getCamera();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const dx = x - player.x;
-      const dy = y - 1.35;
-      const dz = z - player.z;
+      const dx = x - cam.x;
+      const dy = y - cam.y;
+      const dz = z - cam.z;
 
       const cy = Math.cos(-player.yaw);
       const sy = Math.sin(-player.yaw);
@@ -676,7 +696,7 @@
               [gx, 0, gz + step]
             ],
             even ? ROOMS[rIdx].color : "#140b22",
-            "rgba(255, 179, 198, 0.05)",
+            "rgba(255, 179, 198, 0.06)",
             1
           );
         }
@@ -770,59 +790,50 @@
       }
     }
 
-    // Odamcha: silliq qadam tashlab yuradigan personaj
+    // Odamcha aynan (player.x, player.z) nuqtasida chiziladi — yurgan sari devor va rasmlarga yaqinlashadi
     function drawCharacter() {
-      const bob = player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.045 : 0;
+      const bob = player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.05 : 0;
       const step = player.moving ? Math.sin(player.walkPhase) : 0;
-
-      const fx = player.x + Math.sin(player.yaw) * 1.45;
-      const fz = player.z + Math.cos(player.yaw) * 1.45;
-      const p = project(fx, 0.68 + bob, fz);
+      const p = project(player.x, 0.72 + bob, player.z);
       if (!p) return;
 
-      const s = Math.max(18, Math.min(44, p.scale * 0.21));
+      const s = Math.max(18, Math.min(48, p.scale * 0.24));
       ctx.save();
       ctx.translate(p.x, p.y);
 
-      // Soya
       ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
       ctx.beginPath();
       ctx.ellipse(0, s * 0.56, s * 0.42, s * 0.11, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Oyoqlar (qadam animatsiyasi bilan)
       ctx.lineCap = "round";
       ctx.lineWidth = Math.max(3, s * 0.14);
       ctx.strokeStyle = "#72efdd";
       ctx.beginPath();
       ctx.moveTo(-s * 0.14, -s * 0.05);
-      ctx.lineTo(-s * 0.16 + step * s * 0.18, s * 0.52 - Math.max(0, -step) * s * 0.12);
+      ctx.lineTo(-s * 0.16 + step * s * 0.2, s * 0.52 - Math.max(0, -step) * s * 0.12);
       ctx.moveTo(s * 0.14, -s * 0.05);
-      ctx.lineTo(s * 0.16 - step * s * 0.18, s * 0.52 - Math.max(0, step) * s * 0.12);
+      ctx.lineTo(s * 0.16 - step * s * 0.2, s * 0.52 - Math.max(0, step) * s * 0.12);
       ctx.stroke();
 
-      // Gavda
       ctx.fillStyle = "#ff4d6d";
       ctx.beginPath();
       ctx.roundRect(-s * 0.28, -s * 0.78, s * 0.56, s * 0.72, s * 0.12);
       ctx.fill();
 
-      // Qo'llar (qarama-qarshi tebranadi)
       ctx.strokeStyle = "#ffd6ba";
       ctx.beginPath();
       ctx.moveTo(-s * 0.3, -s * 0.68);
-      ctx.lineTo(-s * 0.44, -s * 0.22 - step * s * 0.24);
+      ctx.lineTo(-s * 0.44, -s * 0.22 - step * s * 0.25);
       ctx.moveTo(s * 0.3, -s * 0.68);
-      ctx.lineTo(s * 0.44, -s * 0.22 + step * s * 0.24);
+      ctx.lineTo(s * 0.44, -s * 0.22 + step * s * 0.25);
       ctx.stroke();
 
-      // Bosh
       ctx.beginPath();
       ctx.arc(0, -s * 1.12, s * 0.32, 0, Math.PI * 2);
       ctx.fillStyle = "#ffd6ba";
       ctx.fill();
 
-      // Ko'zlar
       ctx.fillStyle = "#1b0d29";
       ctx.beginPath();
       ctx.arc(-s * 0.11, -s * 1.14, s * 0.045, 0, Math.PI * 2);
@@ -834,7 +845,7 @@
 
     function getNearestPhoto() {
       let best = null;
-      let bestD = 2.8;
+      let bestD = 3.2;
       for (const p of photos) {
         const d = Math.hypot(p.x - player.x, p.z - player.z);
         if (d < bestD) {
