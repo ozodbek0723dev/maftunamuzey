@@ -2,130 +2,325 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maftuna — Bizning Muzey ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Maftuna — 20 Rasmli Muzey ❤️</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #09060d; color: #fff; overflow: hidden; height: 100vh; user-select: none; }
-    canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
-    canvas:active { cursor: grabbing; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090510;
+      color: #fff;
+      user-select: none;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
 
     .topbar {
-      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 10;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       pointer-events: none;
     }
-    .badge, .btn {
+
+    .pill, .btn {
       pointer-events: auto;
-      background: rgba(20, 12, 28, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 143, 177, 0.3);
-      color: #fff; padding: 9px 14px; border-radius: 12px; font-size: 13px;
-      cursor: pointer; transition: 0.2s;
-    }
-    .btn:hover { background: rgba(255, 77, 109, 0.35); border-color: #ff758f; }
-    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .hint {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
-      background: rgba(20, 12, 28, 0.82); border: 1px solid rgba(255, 143, 177, 0.25);
-      padding: 8px 16px; border-radius: 999px; font-size: 13px; color: #ffd6e0;
-      text-align: center; white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis;
+      background: rgba(22, 12, 34, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 143, 177, 0.35);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .touch-pad {
-      position: fixed; bottom: 64px; left: 16px; z-index: 10;
-      display: grid; grid-template-columns: repeat(3, 46px); gap: 6px;
+    .btn:active {
+      transform: scale(0.97);
+      background: rgba(255, 77, 109, 0.45);
     }
-    .t-btn {
-      width: 46px; height: 46px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.2);
-      color: #fff; font-size: 16px; cursor: pointer;
-    }
-    .t-btn:active { background: rgba(255, 77, 109, 0.5); }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 30;
-      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .modal-backdrop.open { display: flex; }
+
+    .room-banner {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      background: rgba(255, 77, 109, 0.22);
+      border: 1px solid rgba(255, 179, 198, 0.4);
+      color: #ffe5ec;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .inspect-btn {
+      position: fixed;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 22;
+      display: none;
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+      cursor: pointer;
+    }
+
+    .inspect-btn.show {
+      display: block;
+    }
+
+    /* Telefon uchun qulay boshqaruv tugmalari */
+    .move-pad {
+      position: fixed;
+      bottom: 16px;
+      left: 14px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 48px);
+      grid-template-rows: repeat(2, 48px);
+      gap: 6px;
+    }
+
+    .look-pad {
+      position: fixed;
+      bottom: 16px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .c-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(26, 15, 40, 0.85);
+      border: 1px solid rgba(255, 179, 198, 0.3);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .c-btn:active, .c-btn.active {
+      background: rgba(255, 77, 109, 0.65);
+      border-color: #ffb3c6;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
     .modal {
-      background: #170e21; border: 1px solid rgba(255, 143, 177, 0.35);
-      border-radius: 18px; max-width: 520px; width: 100%; padding: 20px;
-      max-height: 88vh; overflow-y: auto;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #170d24;
+      border: 1px solid rgba(255, 143, 177, 0.4);
+      border-radius: 18px;
+      padding: 18px;
+      touch-action: pan-y;
     }
-    .modal h2 { margin-bottom: 10px; color: #ff8fa3; font-size: 20px; }
-    .modal p { color: #e8dce5; font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
-    .modal img.preview {
-      width: 100%; max-height: 270px; object-fit: cover; border-radius: 12px;
-      margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.15);
+
+    .modal h2 {
+      font-size: 18px;
+      color: #ff8fa3;
+      margin-bottom: 8px;
     }
-    .photo-item {
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+
+    .modal p {
+      font-size: 13px;
+      color: #e9d8e6;
+      line-height: 1.5;
+      margin-bottom: 12px;
     }
-    .photo-item input, .photo-item textarea {
-      width: 100%; margin-top: 6px; padding: 8px 10px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.2); background: #0d0714; color: #fff; font-size: 13px;
+
+    .view-img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    .room-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 179, 198, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ff4d6d;
+      border-color: #ff8fa3;
+      font-weight: 700;
+    }
+
+    .slot-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .slot-card input[type="file"] {
+      width: 100%;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #ffd6e0;
+    }
+
+    .slot-card input[type="text"],
+    .slot-card textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #0c0614;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="badge">🏛️ <strong>MAFTUNA</strong> — Xotiralar Muzeyi</div>
-    <div class="controls-row">
-      <button class="btn" id="openEditorBtn">🖼️ Rasmlarni o‘zgartirish</button>
-      <button class="btn" id="openNoteBtn">💌 Maftunaga xat</button>
+    <div class="pill">🏛️ <strong>MAFTUNA</strong> • 4 Xona (20 Rasm)</div>
+    <div class="top-actions">
+      <button class="btn" id="openEditorBtn">🖼️ 20 Rasm</button>
+      <button class="btn" id="openNoteBtn">💌 Xat</button>
     </div>
   </div>
 
-  <div class="touch-pad">
+  <div class="room-banner" id="roomBanner">1-Xona: Boshlanish va Xotiralar</div>
+
+  <button class="inspect-btn" id="inspectBtn">🔍 Rasmni ko‘rish</button>
+
+  <!-- Chapda yurish tugmalari -->
+  <div class="move-pad">
     <div></div>
-    <button class="t-btn" data-key="ArrowUp">▲</button>
+    <button class="c-btn" data-ctrl="up">▲</button>
     <div></div>
-    <button class="t-btn" data-key="ArrowLeft">◀</button>
-    <button class="t-btn" data-key="ArrowDown">▼</button>
-    <button class="t-btn" data-key="ArrowRight">▶</button>
+    <button class="c-btn" data-ctrl="left">◀</button>
+    <button class="c-btn" data-ctrl="down">▼</button>
+    <button class="c-btn" data-ctrl="right">▶</button>
   </div>
 
-  <div class="hint" id="hintText">WASD yoki strelkalar bilan yur • Sichqoncha bilan sudrab qara • Rasmga yaqinlashib bos yoki E ni bosing</div>
+  <!-- O'ngda qarashni burish tugmalari -->
+  <div class="look-pad">
+    <button class="c-btn" data-ctrl="turnLeft">↺</button>
+    <button class="c-btn" data-ctrl="turnRight">↻</button>
+  </div>
 
   <!-- Rasmni ko'rish oynasi -->
-  <div class="modal-backdrop" id="viewModal">
+  <div class="modal-bg" id="viewModal">
     <div class="modal">
       <h2 id="viewTitle">Xotira</h2>
-      <img id="viewImg" class="preview" src="" alt="Rasm" />
+      <img id="viewImg" class="view-img" src="" alt="Rasm" />
       <p id="viewDesc"></p>
-      <div class="modal-actions">
+      <div class="modal-footer">
         <button class="btn" id="closeViewBtn">Yopish</button>
       </div>
     </div>
   </div>
 
-  <!-- Rasmlarni tahrirlash oynasi -->
-  <div class="modal-backdrop" id="editModal">
+  <!-- 20 ta rasmni tahrirlash oynasi -->
+  <div class="modal-bg" id="editModal">
     <div class="modal">
-      <h2>🖼️ Devordagi rasmlarni sozlash</h2>
-      <p>Har bir rasm uchun o‘z rasmingizni yuklang, sarlavha va izoh yozing. O‘zgarishlar brauzerda saqlanadi.</p>
-      <div id="photoList"></div>
-      <div class="modal-actions">
-        <button class="btn" id="resetBtn">Asliga qaytarish</button>
-        <button class="btn" id="saveEditBtn">Saqlash</button>
+      <h2>🖼️ 20 ta rasmni sozlash</h2>
+      <p>Har bir xonada 5 tadan rasm bor. Rasm tanlasangiz, telefon xotirasini qiynamasdan ixchamlanib saqlanadi.</p>
+      <div class="room-tabs" id="roomTabs"></div>
+      <div id="slotContainer"></div>
+      <div class="modal-footer">
+        <button class="btn" id="resetPhotosBtn">Asliga qaytarish</button>
+        <button class="btn" id="savePhotosBtn">Saqlash</button>
       </div>
     </div>
   </div>
 
-  <!-- Maftunaga tabrik oynasi -->
-  <div class="modal-backdrop" id="noteModal">
+  <!-- Maftunaga tabrik -->
+  <div class="modal-bg" id="noteModal">
     <div class="modal">
       <h2>Maftuna uchun ❤️</h2>
       <p>
-        Bu kichik muzeydagi har bir rasm — bizning eng go‘zal lahzalarimiz.
-        Qayerda bo‘lmay, qalbimning eng yorug‘ joyi doim senga atalgan.
+        Bu keng muzeydagi 4 ta xona va 20 ta rasm — bizning eng go‘zal lahzalarimiz,
+        kulgu, orzular va birga o‘tgan damlarimiz. Sen doim qalbimdasan!
       </p>
-      <div class="modal-actions">
+      <div class="modal-footer">
         <button class="btn" id="closeNoteBtn">Yopish</button>
       </div>
     </div>
@@ -134,49 +329,95 @@
   <canvas id="scene"></canvas>
 
   <script>
-    const STORAGE_KEY = "maftuna_museum_photos_v1";
+    const STORAGE_KEY = "maftuna_museum_20_v1";
 
-    function makePlaceholderDataUrl(title, subtitle, accent) {
+    const ROOMS = [
+      { id: 0, name: "1-Xona: Boshlanish", minX: -12, maxX: 0, minZ: -12, maxZ: 0, color: "#211333" },
+      { id: 1, name: "2-Xona: Kulgu va Sayr", minX: 0, maxX: 12, minZ: -12, maxZ: 0, color: "#281438" },
+      { id: 2, name: "3-Xona: Orzular", minX: -12, maxX: 0, minZ: 0, maxZ: 12, color: "#1d1530" },
+      { id: 3, name: "4-Xona: Maftuna ❤️", minX: 0, maxX: 12, minZ: 0, maxZ: 12, color: "#2c122d" }
+    ];
+
+    function createCardImage(index, roomName, accent) {
       const c = document.createElement("canvas");
-      c.width = 500;
-      c.height = 340;
+      c.width = 480;
+      c.height = 320;
       const g = c.getContext("2d");
-      const grad = g.createLinearGradient(0, 0, 500, 340);
-      grad.addColorStop(0, "#241132");
+      const grad = g.createLinearGradient(0, 0, 480, 320);
+      grad.addColorStop(0, "#1c0e2b");
       grad.addColorStop(1, accent);
       g.fillStyle = grad;
-      g.fillRect(0, 0, 500, 340);
+      g.fillRect(0, 0, 480, 320);
 
-      g.strokeStyle = "rgba(255,255,255,0.28)";
+      g.strokeStyle = "rgba(255,229,236,0.35)";
       g.lineWidth = 4;
-      g.strokeRect(18, 18, 464, 304);
+      g.strokeRect(16, 16, 448, 288);
+
+      g.fillStyle = "#ffb3c6";
+      g.font = "bold 16px sans-serif";
+      g.textAlign = "center";
+      g.fillText(roomName, 240, 85);
 
       g.fillStyle = "#ffffff";
-      g.font = "bold 28px sans-serif";
-      g.textAlign = "center";
-      g.fillText(title, 250, 155);
+      g.font = "bold 26px sans-serif";
+      g.fillText("Xotira #" + index, 240, 155);
 
       g.fillStyle = "#ffe5ec";
-      g.font = "17px sans-serif";
-      g.fillText(subtitle, 250, 195);
+      g.font = "15px sans-serif";
+      g.fillText("Rasm qo‘shish uchun '20 Rasm' ni bosing", 240, 200);
 
-      g.fillStyle = "#ff8fa3";
+      g.fillStyle = "#ff4d6d";
       g.font = "26px sans-serif";
-      g.fillText("♥", 250, 245);
-      return c.toDataURL("image/png");
+      g.fillText("♥", 240, 250);
+
+      return c.toDataURL("image/jpeg", 0.78);
     }
 
-    const defaultPhotos = [
-      { id: 1, title: "Birinchi uchrashuv", desc: "Shu kundan boshlab ko‘p narsalar boshqacha ma’no oldi.", x: -5, z: -8, rotY: 0, accent: "#7b1e48" },
-      { id: 2, title: "Eng shirin kulgu", desc: "Sening kulging bu muzeydagi eng qimmat eksponat.", x: 0, z: -8, rotY: 0, accent: "#5c1d5e" },
-      { id: 3, title: "Kechki sayr", desc: "Sokin oqshomlar va uzoq suhbatlar xotirasi.", x: 5, z: -8, rotY: 0, accent: "#3b2366" },
-      { id: 4, title: "Maftuna ❤️", desc: "Har bir kunimni chiroyli qilib kelayotgan inson.", x: -8.5, z: -2, rotY: Math.PI / 2, accent: "#801b3c" },
-      { id: 5, title: "Bizning orzular", desc: "Oldinda hali ko‘p chiroyli kunlar va safarlar bor.", x: 8.5, z: -2, rotY: -Math.PI / 2, accent: "#4e1d63" },
-      { id: 6, title: "Doim birga", desc: "Vaqt o‘tsa ham qadri o‘zgarmaydigan lahzalar.", x: 0, z: 6.5, rotY: Math.PI, accent: "#6e1b46" }
-    ].map(item => ({
-      ...item,
-      img: makePlaceholderDataUrl(item.title, "Rasmingizni qo‘shing", item.accent)
-    }));
+    // Har bir xonada 5 tadan = 20 ta rasm
+    const SLOT_LAYOUTS = [
+      // 1-xona (x: -12..0, z: -12..0)
+      { room: 0, x: -9.5, z: -11.75, rotY: 0, accent: "#7a1c4b" },
+      { room: 0, x: -6.0, z: -11.75, rotY: 0, accent: "#6b1d57" },
+      { room: 0, x: -2.5, z: -11.75, rotY: 0, accent: "#5a1d63" },
+      { room: 0, x: -11.75, z: -8.0, rotY: Math.PI / 2, accent: "#821d43" },
+      { room: 0, x: -11.75, z: -3.5, rotY: Math.PI / 2, accent: "#681d5e" },
+
+      // 2-xona (x: 0..12, z: -12..0)
+      { room: 1, x: 2.5, z: -11.75, rotY: 0, accent: "#801b3c" },
+      { room: 1, x: 6.0, z: -11.75, rotY: 0, accent: "#6e1b52" },
+      { room: 1, x: 9.5, z: -11.75, rotY: 0, accent: "#581d66" },
+      { room: 1, x: 11.75, z: -8.0, rotY: -Math.PI / 2, accent: "#7d1c48" },
+      { room: 1, x: 11.75, z: -3.5, rotY: -Math.PI / 2, accent: "#621d5e" },
+
+      // 3-xona (x: -12..0, z: 0..12)
+      { room: 2, x: -11.75, z: 3.5, rotY: Math.PI / 2, accent: "#4c1f69" },
+      { room: 2, x: -11.75, z: 8.0, rotY: Math.PI / 2, accent: "#3b236b" },
+      { room: 2, x: -9.5, z: 11.75, rotY: Math.PI, accent: "#5b1e63" },
+      { room: 2, x: -6.0, z: 11.75, rotY: Math.PI, accent: "#6d1b54" },
+      { room: 2, x: -2.5, z: 11.75, rotY: Math.PI, accent: "#7c1c47" },
+
+      // 4-xona (x: 0..12, z: 0..12)
+      { room: 3, x: 2.5, z: 11.75, rotY: Math.PI, accent: "#85183e" },
+      { room: 3, x: 6.0, z: 11.75, rotY: Math.PI, accent: "#73194c" },
+      { room: 3, x: 9.5, z: 11.75, rotY: Math.PI, accent: "#5e1c5e" },
+      { room: 3, x: 11.75, z: 3.5, rotY: -Math.PI / 2, accent: "#821a42" },
+      { room: 3, x: 11.75, z: 8.0, rotY: -Math.PI / 2, accent: "#6b1b56" }
+    ];
+
+    const defaultPhotos = SLOT_LAYOUTS.map((cfg, i) => {
+      const num = i + 1;
+      const roomTitle = ROOMS[cfg.room].name;
+      return {
+        id: num,
+        room: cfg.room,
+        x: cfg.x,
+        z: cfg.z,
+        rotY: cfg.rotY,
+        title: `Xotira #${num}`,
+        desc: `${roomTitle} xonasidagi eng chiroyli lahzalardan biri.`,
+        img: createCardImage(num, roomTitle, cfg.accent)
+      };
+    });
 
     let photos = loadPhotos();
 
@@ -184,115 +425,278 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultPhotos.map(p => ({ ...p }));
-        const parsed = JSON.parse(raw);
+        const saved = JSON.parse(raw);
         return defaultPhotos.map((def, idx) => ({
           ...def,
-          ...(parsed[idx] || {}),
-          img: (parsed[idx] && parsed[idx].img) || def.img
+          title: (saved[idx] && saved[idx].title) || def.title,
+          desc: (saved[idx] && typeof saved[idx].desc === "string") ? saved[idx].desc : def.desc,
+          img: (saved[idx] && saved[idx].img) || def.img
         }));
       } catch {
         return defaultPhotos.map(p => ({ ...p }));
       }
     }
 
-    function savePhotos() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
-      rebuildPhotoTextures();
+    function savePhotosToStorage() {
+      try {
+        const slim = photos.map(p => ({ title: p.title, desc: p.desc, img: p.img }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+      } catch {
+        alert("Rasm hajmi ko‘payib ketdi. Biroz kichikroq rasm tanlang.");
+      }
+      refreshTextures();
+    }
+
+    const imgCache = {};
+    function refreshTextures() {
+      photos.forEach(p => {
+        const im = new Image();
+        im.src = p.img;
+        imgCache[p.id] = im;
+      });
+    }
+    refreshTextures();
+
+    // Yuklangan rasmni telefon xotirasini qiynamasdan ixchamlash
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 800;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx2 = c.getContext("2d");
+          ctx2.drawImage(img, 0, 0, w, h);
+          callback(c.toDataURL("image/jpeg", 0.76));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
 
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener("resize", resize);
-    resize();
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
 
-    // Odamcha holati
-    const player = { x: 0, z: 2.5, yaw: 0, walkPhase: 0, moving: false };
-    let pitch = 0.04;
+    const player = {
+      x: -6,
+      z: -6,
+      yaw: 0,
+      walkPhase: 0,
+      moving: false
+    };
+    let pitch = 0.03;
+
+    const ctrlState = {
+      up: false,
+      down: false,
+      left: false,
+      right: false,
+      turnLeft: false,
+      turnRight: false
+    };
+
+    const keyMap = {
+      KeyW: "up", ArrowUp: "up",
+      KeyS: "down", ArrowDown: "down",
+      KeyA: "left", ArrowLeft: "left",
+      KeyD: "right", ArrowRight: "right",
+      KeyQ: "turnLeft",
+      KeyE: "turnRight"
+    };
+
+    window.addEventListener("keydown", e => {
+      if (keyMap[e.code]) ctrlState[keyMap[e.code]] = true;
+    });
+    window.addEventListener("keyup", e => {
+      if (keyMap[e.code]) ctrlState[keyMap[e.code]] = false;
+    });
+
+    // Ekrandagi tugmalar
+    document.querySelectorAll("[data-ctrl]").forEach(btn => {
+      const name = btn.dataset.ctrl;
+      const start = e => {
+        e.preventDefault();
+        ctrlState[name] = true;
+        btn.classList.add("active");
+      };
+      const end = () => {
+        ctrlState[name] = false;
+        btn.classList.remove("active");
+      };
+      btn.addEventListener("pointerdown", start);
+      btn.addEventListener("pointerup", end);
+      btn.addEventListener("pointercancel", end);
+      btn.addEventListener("pointerleave", end);
+    });
+
+    // Barmoq / sichqoncha bilan atrofga qarash
     let dragging = false;
-    let lastPointerX = 0, lastPointerY = 0;
-    const keys = {};
+    let lx = 0, ly = 0;
+    canvas.addEventListener("pointerdown", e => {
+      dragging = true;
+      lx = e.clientX;
+      ly = e.clientY;
+    });
+    window.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const dx = e.clientX - lx;
+      const dy = e.clientY - ly;
+      lx = e.clientX;
+      ly = e.clientY;
+      player.yaw += dx * 0.0065;
+      pitch = Math.max(-0.4, Math.min(0.4, pitch - dy * 0.004));
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
 
-    const photoImages = {};
-    function rebuildPhotoTextures() {
-      photos.forEach(p => {
-        const img = new Image();
-        img.src = p.img;
-        photoImages[p.id] = img;
-      });
+    function getCurrentRoom() {
+      for (const r of ROOMS) {
+        if (player.x >= r.minX && player.x <= r.maxX && player.z >= r.minZ && player.z <= r.maxZ) {
+          return r;
+        }
+      }
+      return ROOMS[0];
     }
-    rebuildPhotoTextures();
 
-    // Muzey devorlari (x1, z1, x2, z2)
-    const walls = [
-      { x1: -9, z1: -8.5, x2: 9, z2: -8.5, color: "#221630" },
-      { x1: -9, z1: 7, x2: 9, z2: 7, color: "#1d1329" },
-      { x1: -9, z1: -8.5, x2: -9, z2: 7, color: "#1f142c" },
-      { x1: 9, z1: -8.5, x2: 9, z2: 7, color: "#1f142c" }
-    ];
+    // Xonalar o'rtasidagi eshiklar:
+    // X=0 devorida z in [-2.2, 2.2] ochiq
+    // Z=0 devorida x in [-2.2, 2.2] ochiq
+    function canOccupy(nx, nz) {
+      const margin = 0.55;
+      if (nx < -12 + margin || nx > 12 - margin || nz < -12 + margin || nz > 12 - margin) {
+        return false;
+      }
 
-    // Muzey markazidagi yurak haykalchasi
-    function project3D(x, y, z) {
+      // X = 0 devori tekshiruvi
+      if (Math.abs(nx - 0) < margin) {
+        if (Math.abs(nz - 0) > 2.1) return false;
+      }
+
+      // Z = 0 devori tekshiruvi
+      if (Math.abs(nz - 0) < margin) {
+        if (Math.abs(nx - 0) > 2.1) return false;
+      }
+
+      // Har bir xona markazidagi kichik bezak ustunchasi bilan to'qnashmaslik
+      const centers = [
+        [-6, -6], [6, -6], [-6, 6], [6, 6]
+      ];
+      for (const [cx, cz] of centers) {
+        if (Math.hypot(nx - cx, nz - cz) < 0.95) return false;
+      }
+
+      return true;
+    }
+
+    function update(dt) {
+      if (ctrlState.turnLeft) player.yaw -= 2.1 * dt;
+      if (ctrlState.turnRight) player.yaw += 2.1 * dt;
+
+      let mf = 0, mr = 0;
+      if (ctrlState.up) mf += 1;
+      if (ctrlState.down) mf -= 1;
+      if (ctrlState.right) mr += 1;
+      if (ctrlState.left) mr -= 1;
+
+      const len = Math.hypot(mf, mr);
+      if (len > 0) {
+        const nf = mf / len;
+        const nr = mr / len;
+        const speed = 3.6 * dt;
+        const dx = (Math.sin(player.yaw) * nf + Math.cos(player.yaw) * nr) * speed;
+        const dz = (Math.cos(player.yaw) * nf - Math.sin(player.yaw) * nr) * speed;
+
+        if (canOccupy(player.x + dx, player.z)) player.x += dx;
+        if (canOccupy(player.x, player.z + dz)) player.z += dz;
+
+        player.moving = true;
+        player.walkPhase += dt * 11;
+      } else {
+        player.moving = false;
+      }
+
+      const rm = getCurrentRoom();
+      document.getElementById("roomBanner").textContent = rm.name;
+    }
+
+    function project(x, y, z) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
       const dx = x - player.x;
       const dy = y - 1.35;
       const dz = z - player.z;
 
-      const cosY = Math.cos(-player.yaw);
-      const sinY = Math.sin(-player.yaw);
-      const rx = dx * cosY - dz * sinY;
-      const rz = dx * sinY + dz * cosY;
+      const cy = Math.cos(-player.yaw);
+      const sy = Math.sin(-player.yaw);
+      const rx = dx * cy - dz * sy;
+      const rz = dx * sy + dz * cy;
 
-      const cosP = Math.cos(-pitch);
-      const sinP = Math.sin(-pitch);
-      const ry = dy * cosP - rz * sinP;
-      const finalZ = dy * sinP + rz * cosP;
+      const cp = Math.cos(-pitch);
+      const sp = Math.sin(-pitch);
+      const ry = dy * cp - rz * sp;
+      const fz = dy * sp + rz * cp;
 
-      if (finalZ <= 0.15) return null;
-      const fov = Math.min(canvas.width, canvas.height) * 0.72;
+      if (fz <= 0.16) return null;
+      const fov = Math.min(vw, vh) * 0.72;
       return {
-        x: canvas.width / 2 + (rx / finalZ) * fov,
-        y: canvas.height / 2 - (ry / finalZ) * fov,
-        z: finalZ,
-        scale: fov / finalZ
+        x: vw / 2 + (rx / fz) * fov,
+        y: vh / 2 - (ry / fz) * fov,
+        z: fz,
+        scale: fov / fz
       };
     }
 
-    function drawQuad3D(pts, fillStyle, strokeStyle = null, lineWidth = 1) {
-      const projected = pts.map(([x, y, z]) => project3D(x, y, z));
-      if (projected.some(p => !p)) return;
-
+    function drawPoly(pts, fill, stroke = null, lw = 1) {
+      const pr = pts.map(([x, y, z]) => project(x, y, z));
+      if (pr.some(p => !p)) return;
       ctx.beginPath();
-      ctx.moveTo(projected[0].x, projected[0].y);
-      for (let i = 1; i < projected.length; i++) {
-        ctx.lineTo(projected[i].x, projected[i].y);
-      }
+      ctx.moveTo(pr[0].x, pr[0].y);
+      for (let i = 1; i < pr.length; i++) ctx.lineTo(pr[i].x, pr[i].y);
       ctx.closePath();
-      ctx.fillStyle = fillStyle;
+      ctx.fillStyle = fill;
       ctx.fill();
-      if (strokeStyle) {
-        ctx.strokeStyle = strokeStyle;
-        ctx.lineWidth = lineWidth;
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
         ctx.stroke();
       }
     }
 
-    function drawFloorGrid() {
-      const step = 1.5;
-      for (let gx = -9; gx < 9; gx += step) {
-        for (let gz = -8.5; gz < 7; gz += step) {
-          const isAlt = (Math.round((gx + 9) / step) + Math.round((gz + 8.5) / step)) % 2 === 0;
-          drawQuad3D(
+    function drawFloor() {
+      const step = 2.0;
+      for (let gx = -12; gx < 12; gx += step) {
+        for (let gz = -12; gz < 12; gz += step) {
+          const rIdx = (gx >= 0 ? 1 : 0) + (gz >= 0 ? 2 : 0);
+          const even = (Math.round((gx + 12) / step) + Math.round((gz + 12) / step)) % 2 === 0;
+          drawPoly(
             [
               [gx, 0, gz],
               [gx + step, 0, gz],
               [gx + step, 0, gz + step],
               [gx, 0, gz + step]
             ],
-            isAlt ? "#160e21" : "#1c122a",
+            even ? ROOMS[rIdx].color : "#140b22",
             "rgba(255, 179, 198, 0.05)",
             1
           );
@@ -300,57 +704,49 @@
       }
     }
 
-    function drawCenterPedestal() {
-      const cx = 0, cz = -1.2, r = 0.85, h = 0.55;
-      const segs = 16;
-      for (let i = 0; i < segs; i++) {
-        const a1 = (i / segs) * Math.PI * 2;
-        const a2 = ((i + 1) / segs) * Math.PI * 2;
-        const x1 = cx + Math.cos(a1) * r, z1 = cz + Math.sin(a1) * r;
-        const x2 = cx + Math.cos(a2) * r, z2 = cz + Math.sin(a2) * r;
-        drawQuad3D(
-          [[x1, 0, z1], [x2, 0, z2], [x2, h, z2], [x1, h, z1]],
-          i % 2 === 0 ? "#2d1942" : "#241336",
-          "rgba(255,143,177,0.2)",
-          1
-        );
-      }
-      drawQuad3D(
-        [
-          [cx - r, h, cz - r],
-          [cx + r, h, cz - r],
-          [cx + r, h, cz + r],
-          [cx - r, h, cz + r]
-        ],
-        "#3a1f54"
-      );
+    function drawWalls() {
+      // Tashqi devorlar
+      drawPoly([[-12, 0, -12], [12, 0, -12], [12, 3.2, -12], [-12, 3.2, -12]], "#231436", "rgba(255,143,177,0.14)", 1);
+      drawPoly([[-12, 0, 12], [12, 0, 12], [12, 3.2, 12], [-12, 3.2, 12]], "#1d112c", "rgba(255,143,177,0.14)", 1);
+      drawPoly([[-12, 0, -12], [-12, 0, 12], [-12, 3.2, 12], [-12, 3.2, -12]], "#201231", "rgba(255,143,177,0.14)", 1);
+      drawPoly([[12, 0, -12], [12, 0, 12], [12, 3.2, 12], [12, 3.2, -12]], "#201231", "rgba(255,143,177,0.14)", 1);
 
-      // Tepib turadigan yurak
-      const pulse = 1 + Math.sin(performance.now() * 0.004) * 0.08;
-      const hy = 1.05 + Math.sin(performance.now() * 0.0025) * 0.08;
-      const pCenter = project3D(cx, hy, cz);
-      if (pCenter) {
-        const s = pCenter.scale * 0.22 * pulse;
+      // Ichki bo'luvchi devorlar (eshik oralari ochiq: [-2.1..2.1])
+      // X = 0 devori (shimoliy qism: z=-12..-2.1, janubiy qism: z=2.1..12)
+      drawPoly([[0, 0, -12], [0, 0, -2.1], [0, 3.2, -2.1], [0, 3.2, -12]], "#291640", "rgba(255,179,198,0.16)", 1);
+      drawPoly([[0, 0, 2.1], [0, 0, 12], [0, 3.2, 12], [0, 3.2, 2.1]], "#291640", "rgba(255,179,198,0.16)", 1);
+
+      // Z = 0 devori (g'arbiy qism: x=-12..-2.1, sharqiy qism: x=2.1..12)
+      drawPoly([[-12, 0, 0], [-2.1, 0, 0], [-2.1, 3.2, 0], [-12, 3.2, 0]], "#26143b", "rgba(255,179,198,0.16)", 1);
+      drawPoly([[2.1, 0, 0], [12, 0, 0], [12, 3.2, 0], [2.1, 3.2, 0]], "#26143b", "rgba(255,179,198,0.16)", 1);
+    }
+
+    function drawRoomPillars() {
+      const centers = [[-6, -6], [6, -6], [-6, 6], [6, 6]];
+      for (const [cx, cz] of centers) {
+        const p = project(cx, 0.9, cz);
+        if (!p) continue;
+        const r = Math.min(90, p.scale * 0.25);
         ctx.save();
-        ctx.translate(pCenter.x, pCenter.y);
+        ctx.translate(p.x, p.y);
         ctx.beginPath();
-        ctx.moveTo(0, s * 0.35);
-        ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.4, s * 0.65, 0, s * 1.45);
-        ctx.bezierCurveTo(s * 1.4, s * 0.65, s, -s * 0.5, 0, s * 0.35);
+        ctx.moveTo(0, -r * 0.6);
+        ctx.bezierCurveTo(-r * 0.9, -r * 1.3, -r * 1.2, 0, 0, r * 0.8);
+        ctx.bezierCurveTo(r * 1.2, 0, r * 0.9, -r * 1.3, 0, -r * 0.6);
         ctx.fillStyle = "#ff4d6d";
         ctx.fill();
         ctx.restore();
       }
     }
 
-    function drawPhotoFrame(photo, isNearest) {
-      const w = 1.15;
-      const h = 0.82;
+    function drawPhoto(photo, isNear) {
+      const w = 1.1;
+      const h = 0.76;
       const cy = 1.55;
       const cos = Math.cos(photo.rotY);
       const sin = Math.sin(photo.rotY);
 
-      function toWorld(lx, ly, lz = 0.06) {
+      function pt(lx, ly, lz = 0.06) {
         return [
           photo.x + lx * cos + lz * sin,
           cy + ly,
@@ -358,34 +754,28 @@
         ];
       }
 
-      // Ramka
-      drawQuad3D(
-        [
-          toWorld(-w - 0.08, -h - 0.08),
-          toWorld(w + 0.08, -h - 0.08),
-          toWorld(w + 0.08, h + 0.08),
-          toWorld(-w - 0.08, h + 0.08)
-        ],
-        isNearest ? "#ff758f" : "#4a2c5e",
+      drawPoly(
+        [pt(-w - 0.08, -h - 0.08), pt(w + 0.08, -h - 0.08), pt(w + 0.08, h + 0.08), pt(-w - 0.08, h + 0.08)],
+        isNear ? "#ff758f" : "#4b2c63",
         "#ffd6e0",
-        isNearest ? 2.5 : 1
+        isNear ? 2.5 : 1
       );
 
-      const tl = project3D(...toWorld(-w, h, 0.08));
-      const tr = project3D(...toWorld(w, h, 0.08));
-      const br = project3D(...toWorld(w, -h, 0.08));
-      const bl = project3D(...toWorld(-w, -h, 0.08));
+      const tl = project(...pt(-w, h, 0.08));
+      const tr = project(...pt(w, h, 0.08));
+      const br = project(...pt(w, -h, 0.08));
+      const bl = project(...pt(-w, -h, 0.08));
 
       if (tl && tr && br && bl) {
         const minX = Math.min(tl.x, tr.x, br.x, bl.x);
         const maxX = Math.max(tl.x, tr.x, br.x, bl.x);
         const minY = Math.min(tl.y, tr.y, br.y, bl.y);
         const maxY = Math.max(tl.y, tr.y, br.y, bl.y);
-        const boxW = maxX - minX;
-        const boxH = maxY - minY;
+        const bw = maxX - minX;
+        const bh = maxY - minY;
 
-        if (boxW > 8 && boxH > 8 && boxW < 2600) {
-          const img = photoImages[photo.id];
+        if (bw > 8 && bh > 8 && bw < 1800) {
+          const im = imgCache[photo.id];
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(tl.x, tl.y);
@@ -395,68 +785,52 @@
           ctx.closePath();
           ctx.clip();
 
-          if (img && img.complete && img.naturalWidth > 0) {
-            ctx.drawImage(img, minX, minY, boxW, boxH);
+          if (im && im.complete && im.naturalWidth > 0) {
+            ctx.drawImage(im, minX, minY, bw, bh);
           } else {
             ctx.fillStyle = "#2d1942";
-            ctx.fillRect(minX, minY, boxW, boxH);
+            ctx.fillRect(minX, minY, bw, bh);
           }
           ctx.restore();
-
-          if (isNearest) {
-            ctx.fillStyle = "rgba(18, 9, 26, 0.88)";
-            ctx.fillRect(minX, maxY + 6, boxW, 24);
-            ctx.fillStyle = "#ffe5ec";
-            ctx.font = "bold 12px sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(photo.title + " — Ochish [E]", (minX + maxX) / 2, maxY + 22);
-          }
         }
       }
     }
 
-    // Odamchani chizish (oldinda yurayotgan siluet va ko'rinish)
-    function drawCharacter() {
-      const bob = player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.06 : 0;
+    function drawAvatar() {
+      const bob = player.moving ? Math.abs(Math.sin(player.walkPhase)) * 0.05 : 0;
       const swing = player.moving ? Math.sin(player.walkPhase) * 0.35 : 0;
-
-      // Odamcha biroz oldinda ham ko'rinib turishi uchun ko'rsatkich nuqta
-      const fx = player.x + Math.sin(player.yaw) * 1.45;
-      const fz = player.z + Math.cos(player.yaw) * 1.45;
-      const p = project3D(fx, 0.72 + bob, fz);
+      const fx = player.x + Math.sin(player.yaw) * 1.35;
+      const fz = player.z + Math.cos(player.yaw) * 1.35;
+      const p = project(fx, 0.72 + bob, fz);
       if (!p) return;
 
-      const s = p.scale * 0.25;
+      const s = Math.min(48, p.scale * 0.22);
       ctx.save();
       ctx.translate(p.x, p.y);
 
-      // Bosh
       ctx.beginPath();
-      ctx.arc(0, -s * 1.25, s * 0.36, 0, Math.PI * 2);
+      ctx.arc(0, -s * 1.2, s * 0.35, 0, Math.PI * 2);
       ctx.fillStyle = "#ffd6ba";
       ctx.fill();
 
-      // Gavda
       ctx.fillStyle = "#ff4d6d";
-      ctx.fillRect(-s * 0.32, -s * 0.85, s * 0.64, s * 0.78);
+      ctx.fillRect(-s * 0.3, -s * 0.82, s * 0.6, s * 0.74);
 
-      // Qo'llar
       ctx.strokeStyle = "#ffd6ba";
-      ctx.lineWidth = Math.max(2, s * 0.16);
+      ctx.lineWidth = Math.max(2, s * 0.15);
       ctx.beginPath();
-      ctx.moveTo(-s * 0.36, -s * 0.78);
-      ctx.lineTo(-s * 0.52, -s * 0.25 + swing * s * 0.4);
-      ctx.moveTo(s * 0.36, -s * 0.78);
-      ctx.lineTo(s * 0.52, -s * 0.25 - swing * s * 0.4);
+      ctx.moveTo(-s * 0.34, -s * 0.75);
+      ctx.lineTo(-s * 0.48, -s * 0.25 + swing * s * 0.35);
+      ctx.moveTo(s * 0.34, -s * 0.75);
+      ctx.lineTo(s * 0.48, -s * 0.25 - swing * s * 0.35);
       ctx.stroke();
 
-      // Oyoqlar
       ctx.strokeStyle = "#90e0ef";
       ctx.beginPath();
-      ctx.moveTo(-s * 0.16, -s * 0.07);
-      ctx.lineTo(-s * 0.2, s * 0.55 - swing * s * 0.45);
-      ctx.moveTo(s * 0.16, -s * 0.07);
-      ctx.lineTo(s * 0.2, s * 0.55 + swing * s * 0.45);
+      ctx.moveTo(-s * 0.15, -s * 0.08);
+      ctx.lineTo(-s * 0.18, s * 0.5 - swing * s * 0.4);
+      ctx.moveTo(s * 0.15, -s * 0.08);
+      ctx.lineTo(s * 0.18, s * 0.5 + swing * s * 0.4);
       ctx.stroke();
 
       ctx.restore();
@@ -464,193 +838,154 @@
 
     function getNearestPhoto() {
       let best = null;
-      let bestDist = 2.6;
+      let bestD = 2.8;
       for (const p of photos) {
         const d = Math.hypot(p.x - player.x, p.z - player.z);
-        if (d < bestDist) {
-          bestDist = d;
+        if (d < bestD) {
+          bestD = d;
           best = p;
         }
       }
       return best;
     }
 
-    function updateMovement(dt) {
-      let moveForward = 0;
-      let moveRight = 0;
-      if (keys["KeyW"] || keys["ArrowUp"]) moveForward += 1;
-      if (keys["KeyS"] || keys["ArrowDown"]) moveForward -= 1;
-      if (keys["KeyD"] || keys["ArrowRight"]) moveRight += 1;
-      if (keys["KeyA"] || keys["ArrowLeft"]) moveRight -= 1;
-
-      const speed = 3.2 * dt;
-      const len = Math.hypot(moveForward, moveRight);
-      if (len > 0) {
-        const nf = moveForward / len;
-        const nr = moveRight / len;
-        const nx = player.x + (Math.sin(player.yaw) * nf + Math.cos(player.yaw) * nr) * speed;
-        const nz = player.z + (Math.cos(player.yaw) * nf - Math.sin(player.yaw) * nr) * speed;
-
-        if (nx > -8.1 && nx < 8.1) player.x = nx;
-        if (nz > -7.6 && nz < 6.1) player.z = nz;
-
-        // Markaziy ustun bilan to'qnashmaslik
-        const distPed = Math.hypot(player.x - 0, player.z - (-1.2));
-        if (distPed < 1.15) {
-          const angle = Math.atan2(player.z - (-1.2), player.x - 0);
-          player.x = Math.cos(angle) * 1.15;
-          player.z = -1.2 + Math.sin(angle) * 1.15;
-        }
-
-        player.moving = true;
-        player.walkPhase += dt * 11;
-      } else {
-        player.moving = false;
-      }
-    }
+    const inspectBtn = document.getElementById("inspectBtn");
+    let activeNearPhoto = null;
 
     function render() {
-      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      grad.addColorStop(0, "#12091c");
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const grad = ctx.createLinearGradient(0, 0, 0, vh);
+      grad.addColorStop(0, "#10081a");
       grad.addColorStop(0.55, "#231036");
-      grad.addColorStop(1, "#12091c");
+      grad.addColorStop(1, "#10081a");
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, vw, vh);
 
-      drawFloorGrid();
+      drawFloor();
+      drawWalls();
+      drawRoomPillars();
 
-      walls.forEach(w => {
-        drawQuad3D(
-          [[w.x1, 0, w.z1], [w.x2, 0, w.z2], [w.x2, 3.2, w.z2], [w.x1, 3.2, w.z1]],
-          w.color,
-          "rgba(255,143,177,0.12)",
-          1
-        );
-      });
-
-      drawCenterPedestal();
-
-      const nearest = getNearestPhoto();
-      const sortedPhotos = [...photos].sort((a, b) => {
-        const da = Math.hypot(a.x - player.x, a.z - player.z);
-        const db = Math.hypot(b.x - player.x, b.z - player.z);
-        return db - da;
-      });
-      sortedPhotos.forEach(p => drawPhotoFrame(p, nearest && nearest.id === p.id));
-
-      drawCharacter();
-    }
-
-    let lastTime = performance.now();
-    function loop(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      updateMovement(dt);
-      render();
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-
-    // Boshqaruv hodisalari
-    window.addEventListener("keydown", e => {
-      keys[e.code] = true;
-      if (e.code === "KeyE" || e.code === "Enter") {
-        const nearest = getNearestPhoto();
-        if (nearest) openPhotoModal(nearest);
+      activeNearPhoto = getNearestPhoto();
+      if (activeNearPhoto) {
+        inspectBtn.textContent = `🔍 "${activeNearPhoto.title}" ni ko‘rish`;
+        inspectBtn.classList.add("show");
+      } else {
+        inspectBtn.classList.remove("show");
       }
-    });
-    window.addEventListener("keyup", e => { keys[e.code] = false; });
 
-    canvas.addEventListener("pointerdown", e => {
-      dragging = true;
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
-    });
-    window.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastPointerX;
-      const dy = e.clientY - lastPointerY;
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
-      player.yaw += dx * 0.0055;
-      pitch = Math.max(-0.45, Math.min(0.45, pitch - dy * 0.004));
-    });
-    window.addEventListener("pointerup", () => { dragging = false; });
+      const ordered = [...photos].sort(
+        (a, b) => Math.hypot(b.x - player.x, b.z - player.z) - Math.hypot(a.x - player.x, a.z - player.z)
+      );
+      ordered.forEach(p => drawPhoto(p, activeNearPhoto && activeNearPhoto.id === p.id));
 
-    canvas.addEventListener("click", () => {
-      const nearest = getNearestPhoto();
-      if (nearest) openPhotoModal(nearest);
-    });
+      drawAvatar();
+    }
 
-    document.querySelectorAll(".t-btn").forEach(btn => {
-      const k = btn.dataset.key;
-      btn.addEventListener("pointerdown", () => { keys[k] = true; });
-      btn.addEventListener("pointerup", () => { keys[k] = false; });
-      btn.addEventListener("pointerleave", () => { keys[k] = false; });
-    });
+    let prev = performance.now();
+    function tick(now) {
+      const dt = Math.min((now - prev) / 1000, 0.05);
+      prev = now;
+      update(dt);
+      render();
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
 
     // Modallar
     const viewModal = document.getElementById("viewModal");
     const editModal = document.getElementById("editModal");
     const noteModal = document.getElementById("noteModal");
 
-    function openPhotoModal(photo) {
-      document.getElementById("viewTitle").textContent = photo.title;
-      document.getElementById("viewImg").src = photo.img;
-      document.getElementById("viewDesc").textContent = photo.desc;
+    function showPhotoDetail(p) {
+      document.getElementById("viewTitle").textContent = p.title;
+      document.getElementById("viewImg").src = p.img;
+      document.getElementById("viewDesc").textContent = p.desc;
       viewModal.classList.add("open");
     }
+
+    inspectBtn.addEventListener("click", () => {
+      if (activeNearPhoto) showPhotoDetail(activeNearPhoto);
+    });
 
     document.getElementById("closeViewBtn").onclick = () => viewModal.classList.remove("open");
     document.getElementById("openNoteBtn").onclick = () => noteModal.classList.add("open");
     document.getElementById("closeNoteBtn").onclick = () => noteModal.classList.remove("open");
 
-    document.getElementById("openEditorBtn").onclick = () => {
-      const list = document.getElementById("photoList");
-      list.innerHTML = "";
-      photos.forEach((p, idx) => {
-        const box = document.createElement("div");
-        box.className = "photo-item";
-        box.innerHTML = `
-          <strong>Rasm #${idx + 1}</strong>
-          <input type="file" accept="image/*" data-idx="${idx}" class="file-inp" />
-          <input type="text" value="${p.title.replace(/"/g, "&quot;")}" data-idx="${idx}" class="title-inp" placeholder="Sarlavha" />
-          <textarea rows="2" data-idx="${idx}" class="desc-inp" placeholder="Izoh">${p.desc}</textarea>
-        `;
-        list.appendChild(box);
+    // 20 ta rasmni xonalar bo'yicha tahrirlash (har xonada 5 tadan)
+    let selectedRoomIdx = 0;
+
+    function renderEditorRoom(roomIdx) {
+      selectedRoomIdx = roomIdx;
+      const tabsEl = document.getElementById("roomTabs");
+      tabsEl.innerHTML = "";
+      ROOMS.forEach((r, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab-btn" + (idx === roomIdx ? " active" : "");
+        b.textContent = `Xona ${idx + 1} (5)`;
+        b.onclick = () => {
+          commitInputsToPhotos();
+          renderEditorRoom(idx);
+        };
+        tabsEl.appendChild(b);
       });
 
-      list.querySelectorAll(".file-inp").forEach(inp => {
+      const container = document.getElementById("slotContainer");
+      container.innerHTML = "";
+
+      photos.forEach((p, globalIdx) => {
+        if (p.room !== roomIdx) return;
+        const card = document.createElement("div");
+        card.className = "slot-card";
+        card.innerHTML = `
+          <strong>Rasm #${p.id} (${ROOMS[roomIdx].name})</strong>
+          <input type="file" accept="image/*" data-gidx="${globalIdx}" class="ed-file" />
+          <input type="text" value="${p.title.replace(/"/g, "&quot;")}" data-gidx="${globalIdx}" class="ed-title" placeholder="Sarlavha" />
+          <textarea rows="2" data-gidx="${globalIdx}" class="ed-desc" placeholder="Izoh">${p.desc}</textarea>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll(".ed-file").forEach(inp => {
         inp.addEventListener("change", e => {
-          const file = e.target.files[0];
-          const idx = Number(e.target.dataset.idx);
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = ev => {
-            photos[idx].img = ev.target.result;
-          };
-          reader.readAsDataURL(file);
+          const f = e.target.files[0];
+          const gidx = Number(e.target.dataset.gidx);
+          if (!f) return;
+          compressImageFile(f, compressedDataUrl => {
+            photos[gidx].img = compressedDataUrl;
+          });
         });
       });
+    }
 
+    function commitInputsToPhotos() {
+      document.querySelectorAll(".ed-title").forEach(inp => {
+        const gidx = Number(inp.dataset.gidx);
+        photos[gidx].title = inp.value.trim() || `Xotira #${photos[gidx].id}`;
+      });
+      document.querySelectorAll(".ed-desc").forEach(inp => {
+        const gidx = Number(inp.dataset.gidx);
+        photos[gidx].desc = inp.value.trim();
+      });
+    }
+
+    document.getElementById("openEditorBtn").onclick = () => {
+      renderEditorRoom(selectedRoomIdx);
       editModal.classList.add("open");
     };
 
-    document.getElementById("saveEditBtn").onclick = () => {
-      document.querySelectorAll(".title-inp").forEach(inp => {
-        photos[Number(inp.dataset.idx)].title = inp.value.trim() || "Xotira";
-      });
-      document.querySelectorAll(".desc-inp").forEach(inp => {
-        photos[Number(inp.dataset.idx)].desc = inp.value.trim();
-      });
-      savePhotos();
+    document.getElementById("savePhotosBtn").onclick = () => {
+      commitInputsToPhotos();
+      savePhotosToStorage();
       editModal.classList.remove("open");
     };
 
-    document.getElementById("resetBtn").onclick = () => {
+    document.getElementById("resetPhotosBtn").onclick = () => {
       localStorage.removeItem(STORAGE_KEY);
       photos = defaultPhotos.map(p => ({ ...p }));
-      rebuildPhotoTextures();
+      refreshTextures();
+      renderEditorRoom(selectedRoomIdx);
       editModal.classList.remove("open");
     };
   </script>
