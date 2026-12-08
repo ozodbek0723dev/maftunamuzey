@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Maftuna — 20 Rasmli Muzey ❤️</title>
+  <title>Maftuna — 10 Rasmli Muzey ❤️</title>
   <style>
     * {
       box-sizing: border-box;
@@ -27,6 +27,71 @@
       display: block;
       width: 100vw;
       height: 100vh;
+    }
+
+    /* Maxfiy kirish (parol) ekrani */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at top, #2a103f 0%, #0d0618 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      touch-action: auto;
+    }
+
+    .lock-screen.hidden {
+      display: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 370px;
+      background: rgba(24, 12, 38, 0.96);
+      border: 1px solid rgba(255, 143, 177, 0.45);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .lock-card h1 {
+      font-size: 20px;
+      color: #ff8fa3;
+      margin-bottom: 6px;
+    }
+
+    .lock-card p {
+      font-size: 13px;
+      color: #ebd8e8;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .lock-card input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 179, 198, 0.35);
+      background: #0d0616;
+      color: #fff;
+      font-size: 15px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .lock-card input:focus {
+      border-color: #ff4d6d;
+    }
+
+    .lock-error {
+      min-height: 18px;
+      font-size: 12px;
+      color: #ff758f;
+      margin-bottom: 8px;
     }
 
     .topbar {
@@ -205,7 +270,7 @@
     }
 
     .tab-btn {
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 10px;
       border: 1px solid rgba(255, 179, 198, 0.25);
       background: rgba(255, 255, 255, 0.06);
@@ -257,15 +322,27 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="pill">🏛️ <strong>MAFTUNA</strong> • 4 Xona (20 Rasm)</div>
-    <div class="top-actions">
-      <button class="btn" id="openEditorBtn">🖼️ 20 Rasm</button>
-      <button class="btn" id="openNoteBtn">💌 Xat</button>
+  <!-- Maxfiy parol oynasi -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <h1>🔒 Maftuna Muzeyi</h1>
+      <p>Muzeyga kirish uchun maxfiy kodni kiriting.</p>
+      <input type="password" id="passInput" placeholder="Maxfiy kod..." autocomplete="off" />
+      <div class="lock-error" id="lockError"></div>
+      <button class="btn" id="unlockBtn" style="width: 100%; padding: 10px;">Kirish ❤️</button>
     </div>
   </div>
 
-  <div class="room-banner" id="roomBanner">1-Xona: Boshlanish</div>
+  <div class="topbar">
+    <div class="pill">🏛️ <strong>MAFTUNA</strong> • 2 Xona (10 Rasm)</div>
+    <div class="top-actions">
+      <button class="btn" id="openEditorBtn">🖼️ 10 Rasm</button>
+      <button class="btn" id="openNoteBtn">💌 Xat</button>
+      <button class="btn" id="lockAgainBtn">🔒 Qulflash</button>
+    </div>
+  </div>
+
+  <div class="room-banner" id="roomBanner">1-Xona: Xotiralar</div>
 
   <button class="inspect-btn" id="inspectBtn">🔍 Rasmni ko‘rish</button>
 
@@ -296,8 +373,8 @@
 
   <div class="modal-bg" id="editModal">
     <div class="modal">
-      <h2>🖼️ 20 ta rasmni sozlash</h2>
-      <p>Har bir xonada 5 tadan rasm bor. Rasm tanlasangiz, telefon xotirasini qiynamasdan ixchamlanib saqlanadi.</p>
+      <h2>🖼️ 10 ta rasmni sozlash</h2>
+      <p>Har bir xonada 5 tadan rasm bor. Yoki `images/1.jpg` ... `images/10.jpg` fayllarini repo’ga qo‘ysangiz, Maftuna ham barchasini ko‘radi.</p>
       <div class="room-tabs" id="roomTabs"></div>
       <div id="slotContainer"></div>
       <div class="modal-footer">
@@ -311,8 +388,8 @@
     <div class="modal">
       <h2>Maftuna uchun ❤️</h2>
       <p>
-        Bu keng muzeydagi 4 ta xona va 20 ta rasm — bizning eng go‘zal lahzalarimiz,
-        kulgu, orzular va birga o‘tgan damlarimiz. Sen doim qalbimdasan!
+        Bu ixcham va shinam muzeydagi 2 ta xona va 10 ta rasm — eng qadrli lahzalarimiz.
+        Sen doim qalbimdasan!
       </p>
       <div class="modal-footer">
         <button class="btn" id="closeNoteBtn">Yopish</button>
@@ -323,16 +400,55 @@
   <canvas id="scene"></canvas>
 
   <script>
-    const STORAGE_KEY = "maftuna_museum_20_v6";
+    // Maxfiy kirish kodi (o'zingiz xohlagan parolga o'zgartiring)
+    const ACCESS_CODE = "maftuna10";
+    const AUTH_KEY = "maftuna_museum_10_auth";
 
+    const lockScreen = document.getElementById("lockScreen");
+    const passInput = document.getElementById("passInput");
+    const lockError = document.getElementById("lockError");
+
+    function setUnlockedState(unlocked) {
+      if (unlocked) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        lockScreen.classList.add("hidden");
+        lockError.textContent = "";
+      } else {
+        sessionStorage.removeItem(AUTH_KEY);
+        passInput.value = "";
+        lockScreen.classList.remove("hidden");
+      }
+    }
+
+    if (sessionStorage.getItem(AUTH_KEY) === "1") {
+      lockScreen.classList.add("hidden");
+    }
+
+    function checkCode() {
+      if (passInput.value.trim() === ACCESS_CODE) {
+        setUnlockedState(true);
+      } else {
+        lockError.textContent = "Kod noto‘g‘ri! Qayta urinib ko‘ring.";
+      }
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", checkCode);
+    passInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") checkCode();
+    });
+    document.getElementById("lockAgainBtn").addEventListener("click", () => {
+      setUnlockedState(false);
+    });
+
+    const STORAGE_KEY = "maftuna_museum_10_v1";
+
+    // Ixcham 2 ta xona: x in [-9, 9], z in [-6, 6], o'rtada x = 0 devori (eshik z in [-1.8, 1.8])
     const ROOMS = [
-      { id: 0, name: "1-Xona: Boshlanish", minX: -12, maxX: 0, minZ: -12, maxZ: 0, floorA: "#2b1745", floorB: "#1e1033" },
-      { id: 1, name: "2-Xona: Kulgu va Sayr", minX: 0, maxX: 12, minZ: -12, maxZ: 0, floorA: "#341748", floorB: "#231033" },
-      { id: 2, name: "3-Xona: Orzular", minX: -12, maxX: 0, minZ: 0, maxZ: 12, floorA: "#23193d", floorB: "#17112b" },
-      { id: 3, name: "4-Xona: Maftuna ❤️", minX: 0, maxX: 12, minZ: 0, maxZ: 12, floorA: "#3a153a", floorB: "#260e27" }
+      { id: 0, name: "1-Xona: Xotiralar", minX: -9, maxX: 0, minZ: -6, maxZ: 6, floorA: "#2b1745", floorB: "#1e1033" },
+      { id: 1, name: "2-Xona: Maftuna ❤️", minX: 0, maxX: 9, minZ: -6, maxZ: 6, floorA: "#36153c", floorB: "#230e29" }
     ];
 
-    function createCardImage(index, roomName, accent) {
+    function createFallbackImage(index, roomName, accent) {
       const c = document.createElement("canvas");
       c.width = 480;
       c.height = 320;
@@ -357,8 +473,8 @@
       g.fillText("Xotira #" + index, 240, 155);
 
       g.fillStyle = "#ffe5ec";
-      g.font = "15px sans-serif";
-      g.fillText("Rasm qo‘shish uchun '20 Rasm' ni bosing", 240, 200);
+      g.font = "14px sans-serif";
+      g.fillText("images/" + index + ".jpg qo‘ying yoki '10 Rasm' ni bosing", 240, 200);
 
       g.fillStyle = "#ff4d6d";
       g.font = "26px sans-serif";
@@ -367,30 +483,21 @@
       return c.toDataURL("image/jpeg", 0.78);
     }
 
+    // Har bir xonada 5 tadan = 10 ta rasm
     const SLOT_LAYOUTS = [
-      { room: 0, x: -9.5, z: -11.45, rotY: 0, accent: "#7a1c4b" },
-      { room: 0, x: -6.0, z: -11.45, rotY: 0, accent: "#6b1d57" },
-      { room: 0, x: -2.5, z: -11.45, rotY: 0, accent: "#5a1d63" },
-      { room: 0, x: -11.45, z: -8.0, rotY: Math.PI / 2, accent: "#821d43" },
-      { room: 0, x: -11.45, z: -3.5, rotY: Math.PI / 2, accent: "#681d5e" },
+      // 1-xona (x: -9..0, z: -6..6)
+      { room: 0, x: -6.5, z: -5.55, rotY: 0, accent: "#7a1c4b" },
+      { room: 0, x: -2.8, z: -5.55, rotY: 0, accent: "#6b1d57" },
+      { room: 0, x: -8.55, z: -2.5, rotY: Math.PI / 2, accent: "#821d43" },
+      { room: 0, x: -8.55, z: 2.5, rotY: Math.PI / 2, accent: "#681d5e" },
+      { room: 0, x: -4.5, z: 5.55, rotY: Math.PI, accent: "#5a1d63" },
 
-      { room: 1, x: 2.5, z: -11.45, rotY: 0, accent: "#801b3c" },
-      { room: 1, x: 6.0, z: -11.45, rotY: 0, accent: "#6e1b52" },
-      { room: 1, x: 9.5, z: -11.45, rotY: 0, accent: "#581d66" },
-      { room: 1, x: 11.45, z: -8.0, rotY: -Math.PI / 2, accent: "#7d1c48" },
-      { room: 1, x: 11.45, z: -3.5, rotY: -Math.PI / 2, accent: "#621d5e" },
-
-      { room: 2, x: -11.45, z: 3.5, rotY: Math.PI / 2, accent: "#4c1f69" },
-      { room: 2, x: -11.45, z: 8.0, rotY: Math.PI / 2, accent: "#3b236b" },
-      { room: 2, x: -9.5, z: 11.45, rotY: Math.PI, accent: "#5b1e63" },
-      { room: 2, x: -6.0, z: 11.45, rotY: Math.PI, accent: "#6d1b54" },
-      { room: 2, x: -2.5, z: 11.45, rotY: Math.PI, accent: "#7c1c47" },
-
-      { room: 3, x: 2.5, z: 11.45, rotY: Math.PI, accent: "#85183e" },
-      { room: 3, x: 6.0, z: 11.45, rotY: Math.PI, accent: "#73194c" },
-      { room: 3, x: 9.5, z: 11.45, rotY: Math.PI, accent: "#5e1c5e" },
-      { room: 3, x: 11.45, z: 3.5, rotY: -Math.PI / 2, accent: "#821a42" },
-      { room: 3, x: 11.45, z: 8.0, rotY: -Math.PI / 2, accent: "#6b1b56" }
+      // 2-xona (x: 0..9, z: -6..6)
+      { room: 1, x: 2.8, z: -5.55, rotY: 0, accent: "#801b3c" },
+      { room: 1, x: 6.5, z: -5.55, rotY: 0, accent: "#6e1b52" },
+      { room: 1, x: 8.55, z: -2.5, rotY: -Math.PI / 2, accent: "#7d1c48" },
+      { room: 1, x: 8.55, z: 2.5, rotY: -Math.PI / 2, accent: "#621d5e" },
+      { room: 1, x: 4.5, z: 5.55, rotY: Math.PI, accent: "#85183e" }
     ];
 
     const defaultPhotos = SLOT_LAYOUTS.map((cfg, i) => {
@@ -403,8 +510,9 @@
         z: cfg.z,
         rotY: cfg.rotY,
         title: `Xotira #${num}`,
-        desc: `${roomTitle} xonasidagi eng chiroyli lahzalardan biri.`,
-        img: createCardImage(num, roomTitle, cfg.accent)
+        desc: `${roomTitle} xonasidagi go‘zal lahzalardan biri.`,
+        img: `images/${num}.jpg`,
+        fallback: createFallbackImage(num, roomTitle, cfg.accent)
       };
     });
 
@@ -440,6 +548,9 @@
     function refreshTextures() {
       photos.forEach(p => {
         const im = new Image();
+        im.onerror = () => {
+          im.src = p.fallback;
+        };
         im.src = p.img;
         imgCache[p.id] = im;
       });
@@ -487,21 +598,19 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
-    // Odamcha va kamera birga yuradi
     const player = {
-      x: -6,
-      z: -7.5,
+      x: -4.5,
+      z: -2.0,
       yaw: 0,
       walkPhase: 0,
       moving: false
     };
     let pitch = 0.03;
 
-    // Kamera ham xuddi odamcha kabi silliq siljiydigan holati
     const camState = {
-      x: player.x - Math.sin(player.yaw) * 1.65,
+      x: player.x - Math.sin(player.yaw) * 1.55,
       y: 1.72,
-      z: player.z - Math.cos(player.yaw) * 1.65
+      z: player.z - Math.cos(player.yaw) * 1.55
     };
 
     const ctrlState = {
@@ -523,6 +632,7 @@
     };
 
     window.addEventListener("keydown", e => {
+      if (!lockScreen.classList.contains("hidden")) return;
       if (keyMap[e.code]) ctrlState[keyMap[e.code]] = true;
     });
     window.addEventListener("keyup", e => {
@@ -565,28 +675,21 @@
     window.addEventListener("pointerup", () => { dragging = false; });
 
     function getCurrentRoom() {
-      for (const r of ROOMS) {
-        if (player.x >= r.minX && player.x <= r.maxX && player.z >= r.minZ && player.z <= r.maxZ) {
-          return r;
-        }
-      }
-      return ROOMS[0];
+      return player.x < 0 ? ROOMS[0] : ROOMS[1];
     }
 
+    // 2 ta xonali ixcham muzey devorlari (x: -9..9, z: -6..6, o'rtada x=0 devorda z in [-1.8, 1.8] eshik)
     const WALL_BLOCKS = [
-      { x1: -12.6, z1: -12.6, x2: 12.6, z2: -11.8, h: 3.5 },
-      { x1: -12.6, z1: 11.8, x2: 12.6, z2: 12.6, h: 3.5 },
-      { x1: -12.6, z1: -11.8, x2: -11.8, z2: 11.8, h: 3.5 },
-      { x1: 11.8, z1: -11.8, x2: 12.6, z2: 11.8, h: 3.5 },
+      { x1: -9.5, z1: -6.5, x2: 9.5, z2: -5.8, h: 3.3 },
+      { x1: -9.5, z1: 5.8, x2: 9.5, z2: 6.5, h: 3.3 },
+      { x1: -9.5, z1: -5.8, x2: -8.8, z2: 5.8, h: 3.3 },
+      { x1: 8.8, z1: -5.8, x2: 9.5, z2: 5.8, h: 3.3 },
 
-      { x1: -0.45, z1: -11.8, x2: 0.45, z2: -2.2, h: 3.5 },
-      { x1: -0.45, z1: 2.2, x2: 0.45, z2: 11.8, h: 3.5 },
-
-      { x1: -11.8, z1: -0.45, x2: -2.2, z2: 0.45, h: 3.5 },
-      { x1: 2.2, z1: -0.45, x2: 11.8, z2: 0.45, h: 3.5 }
+      { x1: -0.4, z1: -5.8, x2: 0.4, z2: -1.8, h: 3.3 },
+      { x1: -0.4, z1: 1.8, x2: 0.4, z2: 5.8, h: 3.3 }
     ];
 
-    const PILLAR_CENTERS = [[-6, -6], [6, -6], [-6, 6], [6, 6]];
+    const PILLAR_CENTERS = [[-4.5, 0], [4.5, 0]];
 
     function hitsWallBlock(nx, nz, pad) {
       for (const b of WALL_BLOCKS) {
@@ -600,23 +703,19 @@
     function canOccupy(nx, nz) {
       if (hitsWallBlock(nx, nz, 0.45)) return false;
       for (const [cx, cz] of PILLAR_CENTERS) {
-        if (Math.hypot(nx - cx, nz - cz) < 0.92) return false;
+        if (Math.hypot(nx - cx, nz - cz) < 0.9) return false;
       }
       return true;
     }
 
     function updateCameraFollow(dt) {
-      // Kamera odamchaning orqasida 1.55 masofada turib, yurgan sari u bilan birga silliq harakatlanadi
       const distBack = 1.55;
       let targetX = player.x - Math.sin(player.yaw) * distBack;
       let targetZ = player.z - Math.cos(player.yaw) * distBack;
-
-      // Agar orqa nuqta devorga kirib qolsa, odamchaga yaqinlashib devordan o'tib ketmaydi
       if (hitsWallBlock(targetX, targetZ, 0.22)) {
         targetX = player.x - Math.sin(player.yaw) * 0.55;
         targetZ = player.z - Math.cos(player.yaw) * 0.55;
       }
-
       const blend = Math.min(1, dt * 14);
       camState.x += (targetX - camState.x) * blend;
       camState.z += (targetZ - camState.z) * blend;
@@ -664,9 +763,7 @@
       }
 
       updateCameraFollow(dt);
-
-      const rm = getCurrentRoom();
-      document.getElementById("roomBanner").textContent = rm.name;
+      document.getElementById("roomBanner").textContent = getCurrentRoom().name;
     }
 
     function project(x, y, z) {
@@ -729,14 +826,14 @@
 
     function drawFloor() {
       const step = 2.0;
-      for (let gx = -12; gx < 12; gx += step) {
-        for (let gz = -12; gz < 12; gz += step) {
+      for (let gx = -9; gx < 9; gx += step) {
+        for (let gz = -6; gz < 6; gz += step) {
           const midX = gx + step * 0.5;
           const midZ = gz + step * 0.5;
           if (segmentIntersectsWall(camState.x, camState.z, midX, midZ)) continue;
 
-          const rIdx = (gx >= 0 ? 1 : 0) + (gz >= 0 ? 2 : 0);
-          const even = (Math.round((gx + 12) / step) + Math.round((gz + 12) / step)) % 2 === 0;
+          const rIdx = gx >= 0 ? 1 : 0;
+          const even = (Math.round((gx + 9) / step) + Math.round((gz + 6) / step)) % 2 === 0;
           drawPoly(
             [
               [gx, 0, gz],
@@ -880,7 +977,6 @@
         });
       }
 
-      // Odamcha personaji — kamera bilan birga yuradi
       items.push({
         dist: Math.hypot(player.x - camState.x, 0.72 - camState.y, player.z - camState.z),
         draw: () => {
@@ -986,7 +1082,9 @@
     function tick(now) {
       const dt = Math.min((now - prev) / 1000, 0.05);
       prev = now;
-      update(dt);
+      if (lockScreen.classList.contains("hidden")) {
+        update(dt);
+      }
       render();
       requestAnimationFrame(tick);
     }
@@ -999,6 +1097,9 @@
     function showPhotoDetail(p) {
       document.getElementById("viewTitle").textContent = p.title;
       document.getElementById("viewImg").src = p.img;
+      document.getElementById("viewImg").onerror = () => {
+        document.getElementById("viewImg").src = p.fallback;
+      };
       document.getElementById("viewDesc").textContent = p.desc;
       viewModal.classList.add("open");
     }
@@ -1021,7 +1122,7 @@
         const b = document.createElement("button");
         b.type = "button";
         b.className = "tab-btn" + (idx === roomIdx ? " active" : "");
-        b.textContent = `Xona ${idx + 1} (5)`;
+        b.textContent = `Xona ${idx + 1} (5 rasm)`;
         b.onclick = () => {
           commitInputsToPhotos();
           renderEditorRoom(idx);
